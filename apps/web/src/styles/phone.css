@@ -169,3 +169,14 @@
     width: 100%;
   }
 }
+
+/* Touch targets: at least 44 px for anything tapped with a finger. */
+@media (max-width: 1080px) {
+  .dash-side__link.ui-button,
+  .ticket-list-page .kanban-ticket-open {
+    min-height: 44px;
+  }
+  .dash-side__link.ui-button {
+    padding-inline: 8px;
+  }
+}

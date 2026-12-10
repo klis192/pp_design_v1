@@ -236,6 +236,23 @@ export function TicketWorkflowView({
   const [confirmClose, setConfirmClose] = useState(false);
   // The server refuses a hand-over while required items are open; say so
   // before the tap instead of after it.
+  // Same rule as the server's proof(): an image linked as "before" photo of
+  // the current terms version.
+  const beforePhotoMissing = Boolean(
+    w?.requireBeforePhoto &&
+      !docs.loading &&
+      !docs.data.items.some(
+        (doc) =>
+          doc.mimeType?.startsWith("image/") &&
+          doc.links.some(
+            (link) =>
+              link.entityType === "tickets" &&
+              link.entityId === ticketId &&
+              link.phase === "before" &&
+              link.revision === w.termsVersion,
+          ),
+      ),
+  );
   const checklistLeft = (ticket?.checklistItems ?? []).filter(
     (item) => item.required && !item.completed,
   ).length;
@@ -418,6 +435,8 @@ export function TicketWorkflowView({
                   <Button
                     variant="primary"
                     busy={resource.busy}
+                    disabled={beforePhotoMissing}
+                    aria-describedby={beforePhotoMissing ? `${ticketId}-before-photo` : undefined}
                     onClick={() => execute("start")}
                   >
                     Начать работу
@@ -497,6 +516,12 @@ export function TicketWorkflowView({
                   </div>
                 )}
               </div>
+              {["registered", "assigned"].includes(w.state) && worker && beforePhotoMissing && (
+                <p className="field-hint" id={`${ticketId}-before-photo`}>
+                  Чтобы начать работу, сначала прикрепите фото до начала работ —
+                  во вкладке «Фото».
+                </p>
+              )}
               {w.state === "in_progress" && worker && checklistLeft > 0 && (
                 <p className="field-hint" id={`${ticketId}-checklist-left`}>
                   Чтобы передать на приёмку, отметьте обязательные пункты чек-листа

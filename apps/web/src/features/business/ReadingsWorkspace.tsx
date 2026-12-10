@@ -55,6 +55,32 @@ const readingUnits = {
   water: "м³",
   heating: "Гкал",
 } as const;
+type ReadingRow = { id: string; meterId: string; status: string; createdAt: string; value: number; previous: number; consumption?: number | null };
+const used = (row: ReadingRow) =>
+  row.consumption ?? Number((row.value - row.previous).toFixed(3));
+const amount = (value: number) =>
+  value.toLocaleString("ru-RU", { maximumFractionDigits: 3 });
+/** Say what the anomaly is compared with, as the server does: the last
+ * accepted consumption of the same meter. */
+function anomalyDetail(current: ReadingRow, rows: ReadingRow[], unit: string) {
+  const last = rows
+    .filter(
+      (row) =>
+        row.meterId === current.meterId &&
+        row.id !== current.id &&
+        row.status === "accepted" &&
+        row.createdAt < current.createdAt,
+    )
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+  const now = used(current);
+  const suffix = unit ? ` ${unit}` : "";
+  if (!last) return `Расход ${amount(now)}${suffix} заметно отличается от обычного для прибора.`;
+  const before = used(last);
+  if (before <= 0)
+    return `Расход ${amount(now)}${suffix}, в прошлый раз расхода не было.`;
+  const change = Math.round(((now - before) / before) * 100);
+  return `Расход ${amount(now)}${suffix} — на ${Math.abs(change)} % ${change < 0 ? "меньше" : "больше"}, чем в прошлый раз (${amount(before)}${suffix}).`;
+}
 const SUBMITTED_NOTICE = "Показание отправлено инженеру на проверку";
 const reviewLabels = { pending: "На проверке", accepted: "Принято", rejected: "Отклонено" } as const;
 const readingEventTime = (value: string) => new Date(value).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -957,15 +983,15 @@ export function ReadingsWorkspace({
             </div>
             <div>
               <dt>Предыдущее</dt>
-              <dd>{current.previous}</dd>
+              <dd>{amount(current.previous)}</dd>
             </div>
             <div>
               <dt>Новое</dt>
-              <dd>{current.value}</dd>
+              <dd>{amount(current.value)}</dd>
             </div>
             <div>
               <dt>Расход</dt>
-              <dd>{current.consumption ?? Number((current.value - current.previous).toFixed(3))}</dd>
+              <dd>{amount(used(current))}</dd>
             </div>
           </dl>
           <ol className="reading-status-events" aria-label="Статусы показания">
@@ -991,6 +1017,7 @@ export function ReadingsWorkspace({
           {current.anomaly && (
             <p className="notice">
               Отклонение расхода.{" "}
+              {anomalyDetail(current, data.submissions, ((m) => (m?.resource ? readingUnits[m.resource] : ""))(data.meters.find((m) => m.id === current.meterId)))}{" "}
               {current.status === "pending"
                 ? "Решение требует обоснования инженера."
                 : current.status === "accepted"

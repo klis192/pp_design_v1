@@ -336,12 +336,12 @@
   gap: 8px;
   margin-block: 16px;
 }
-.ticket-record .ticket-workflow > .ticket-execute-actions:has(> .ui-icon-button) {
+.ticket-record .ticket-workflow > .ticket-execute-actions:has(> .ui-icon-button, > .ui-button--secondary) {
   display: flex;
   flex-flow: row nowrap;
   align-items: center;
 }
-.ticket-record .ticket-execute-actions > .ui-icon-button {
+.ticket-record .ticket-execute-actions > :is(.ui-icon-button, .ui-button--secondary) {
   flex: none;
 }
 @media (max-width: 1080px) {

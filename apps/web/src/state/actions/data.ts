@@ -75,6 +75,10 @@ export function useDataActions(
         if (nextTickets.some((ticket) => ticket.id === candidate)) {
           return candidate;
         }
+        // A requested record that is missing or no longer visible stays
+        // selected so the card can say so; silently opening another ticket
+        // (often a closed one) made people act on the wrong record.
+        if (candidate) return candidate;
 
         return (
           nextTickets.find(

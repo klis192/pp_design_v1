@@ -11,8 +11,7 @@ import type { AccountingWorkspace } from "../../../../../packages/contracts/src/
 import type { TicketRoutingOptions } from "../../../../../packages/contracts/src/ticket-routing";
 import { useWorkspace } from "../../app/WorkspaceContext";
 import { ApiError, apiRequest } from "../../api/client";
-import { Button, IconButton, Input, Textarea } from "../../ui";
-import { ActionIcon } from "./ActionIcon";
+import { Button, Input, Textarea } from "../../ui";
 import {
   Feedback,
   downloadDocument,
@@ -267,12 +266,7 @@ export function TicketWorkflowView({
                 ? "Приостановить работу"
                 : "Отклонить стоимость"}
         </Button>
-        <IconButton
-          label="Отмена"
-          onClick={() => setReasonAction("")}
-        >
-          <ActionIcon name="close" />
-        </IconButton>
+        <Button onClick={() => setReasonAction("")}>Отмена</Button>
       </div>
     </form>
   ) : null;
@@ -396,12 +390,12 @@ export function TicketWorkflowView({
                           ? "Стоимость доступна согласующему"
                           : money(w.amount)}
                       </Button>
-                      <IconButton
-                        label="Отклонить стоимость"
+                      <Button
+                        aria-label="Отклонить стоимость"
                         onClick={() => setReasonAction("decline")}
                       >
-                        <ActionIcon name="close" />
-                      </IconButton>
+                        Отклонить
+                      </Button>
                     </>
                   )}
                 {["registered", "assigned"].includes(w.state) && worker && (
@@ -418,13 +412,13 @@ export function TicketWorkflowView({
                 ) &&
                   worker &&
                   ticket?.assignedTo === user.id && (
-                    <IconButton
-                      label="Отказаться от задания"
+                    <Button
+                      aria-label="Отказаться от задания"
                       busy={resource.busy}
                       onClick={() => setReasonAction("refuse")}
                     >
-                      <ActionIcon name="close" />
-                    </IconButton>
+                      Отказаться
+                    </Button>
                   )}
                 {w.state === "in_progress" && worker && (
                   <>
@@ -435,12 +429,12 @@ export function TicketWorkflowView({
                     >
                       Передать на приемку
                     </Button>
-                    <IconButton
-                      label="Приостановить"
+                    <Button
+                      aria-label="Приостановить"
                       onClick={() => setReasonAction("pause")}
                     >
-                      <ActionIcon name="pause" />
-                    </IconButton>
+                      Пауза
+                    </Button>
                   </>
                 )}
                 {w.state === "paused" && worker && (

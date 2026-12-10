@@ -56,7 +56,7 @@ function readView(key: string): View {
 }
 
 export function ManagerTicketDetail() {
-  const { selectedTicket, session, t } = useWorkspace();
+  const { selectedTicket, session, setManagerScreen, ticketFrom } = useWorkspace();
   return selectedTicket ? (
     <TicketRecord
       key={`${session.user.id}:${selectedTicket.id}`}
@@ -64,7 +64,13 @@ export function ManagerTicketDetail() {
     />
   ) : (
     <section className="mvp-page ticket-record">
-      <div className="empty-state">{t.hints.ticketEmpty}</div>
+      <div className="empty-state ticket-not-found" role="status">
+        <strong>Заявка не найдена</strong>
+        <p>Её могли удалить, или у вас нет к ней доступа.</p>
+        <Button variant="primary" onClick={() => setManagerScreen(ticketFrom || "tickets")}>
+          К списку заявок
+        </Button>
+      </div>
     </section>
   );
 }

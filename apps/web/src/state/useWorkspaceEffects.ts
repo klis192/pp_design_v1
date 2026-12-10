@@ -491,10 +491,15 @@ export function useWorkspaceEffects(model: WorkspaceModel) {
       return;
     }
 
-    if (!tickets.some((ticket) => ticket.id === selectedTicketId)) {
+    // An opened card keeps a missing ticket so it can say "not found"
+    // instead of quietly showing another (often closed) ticket.
+    if (
+      !tickets.some((ticket) => ticket.id === selectedTicketId) &&
+      !(selectedTicketId && managerScreen === "ticket-detail")
+    ) {
       setSelectedTicketId(tickets[0].id);
     }
-  }, [selectedTicketId, tickets]);
+  }, [selectedTicketId, tickets, managerScreen]);
 
   useEffect(() => {
     if (isWorker) return;

@@ -55,6 +55,7 @@ const readingUnits = {
   water: "м³",
   heating: "Гкал",
 } as const;
+const SUBMITTED_NOTICE = "Показание отправлено инженеру на проверку";
 const reviewLabels = { pending: "На проверке", accepted: "Принято", rejected: "Отклонено" } as const;
 const readingEventTime = (value: string) => new Date(value).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 type Meter = {
@@ -682,7 +683,7 @@ export function ReadingsWorkspace({
           throw error;
         }
         form.reset();
-      }, "Показание отправлено инженеру на проверку")
+      }, SUBMITTED_NOTICE)
       .then((saved) => {
         if (saved) {
           setDirty(false);
@@ -757,7 +758,7 @@ export function ReadingsWorkspace({
                   (!status || s.status === status) &&
                   matchesReadingDelivery(s, delivery) &&
                   (!workerId || meters.some((m) => m.id === s.meterId)),
-              )}
+              ).sort((a, b) => b.createdAt.localeCompare(a.createdAt))}
               selectedId={selected}
               onSelect={(s) => setSelected(s.id)}
               searchText={(s) =>
@@ -921,8 +922,34 @@ export function ReadingsWorkspace({
             </Button>
           ) : undefined}
         >
-          <Feedback error={resource.error} notice={resource.notice} />
+          <Feedback
+            error={resource.error}
+            notice={current.status !== "pending" && resource.notice === SUBMITTED_NOTICE ? "" : resource.notice}
+          />
           {resource.notice === QUEUED_MESSAGE && <DismissibleMessage message="Сохранено на телефоне. Отправится при подключении." className="notice" role="status" />}
+          {current.status === "rejected" && (
+            <div className="notice notice--error reading-rejected" role="status">
+              <strong>Показание отклонено</strong>
+              {current.reason && <p>Решение: {current.reason}</p>}
+              {canSubmit && (
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    const startsOn = data.periods.find((p) => p.id === current.periodId)?.startsOn;
+                    resource.setError("");
+                    resource.setNotice("");
+                    setMeterId(current.meterId);
+                    if (startsOn) setReadingMonth(startsOn.slice(0, 7));
+                    setDirty(false);
+                    setSelected("");
+                    setPanel("send");
+                  }}
+                >
+                  Передать заново
+                </Button>
+              )}
+            </div>
+          )}
           <dl className="business-stats">
             <div>
               <dt>Единица измерения</dt>
@@ -1124,7 +1151,7 @@ export function ReadingsWorkspace({
               </div>
             )}
           </section>
-          {current.reason && <p>Решение: {current.reason}</p>}
+          {current.reason && current.status !== "rejected" && <p>Решение: {current.reason}</p>}
           {current.status === "pending" &&
             !photoEditing &&
             hasPermission(user, "readings.review") && (

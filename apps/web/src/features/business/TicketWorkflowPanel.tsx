@@ -233,6 +233,12 @@ export function TicketWorkflowView({
     review,
     refreshWorkspace,
   } = model;
+  const [confirmClose, setConfirmClose] = useState(false);
+  // The server refuses a hand-over while required items are open; say so
+  // before the tap instead of after it.
+  const checklistLeft = (ticket?.checklistItems ?? []).filter(
+    (item) => item.required && !item.completed,
+  ).length;
   const shows = (value: TicketWorkflowSection) =>
     section === "all" || section === value;
   const awaitingReview = w?.state === "awaiting_acceptance";
@@ -273,6 +279,11 @@ export function TicketWorkflowView({
   return (
     <section className="ticket-workflow">
       <Feedback error={resource.error} notice={resource.notice} />
+      {resource.busy && (
+        <p className="field-hint ticket-workflow__saving" role="status">
+          Сохраняем… Это может занять несколько секунд.
+        </p>
+      )}
       {resource.loading && <div className="ticket-work-skeleton" aria-label="Загрузка условий заявки" role="status"><span /><span /><span /></div>}
       {shows("work") && workDescription}
       {section === "contacts" && !resource.loading && !resource.error && !resource.data.contacts?.length && (
@@ -419,7 +430,7 @@ export function TicketWorkflowView({
                   ticket?.assignedTo === user.id && (
                     <Button
                       aria-label="Отказаться от задания"
-                      busy={resource.busy}
+                      disabled={resource.busy}
                       onClick={() => setReasonAction("refuse")}
                     >
                       Отказаться
@@ -430,6 +441,8 @@ export function TicketWorkflowView({
                     <Button
                       variant="primary"
                       busy={resource.busy}
+                      disabled={checklistLeft > 0}
+                      aria-describedby={checklistLeft > 0 ? `${ticketId}-checklist-left` : undefined}
                       onClick={() => execute("submit")}
                     >
                       Передать на приемку
@@ -451,16 +464,45 @@ export function TicketWorkflowView({
                     Продолжить работу
                   </Button>
                 )}
-                {w.state === "accepted" && worker && (
+                {w.state === "accepted" && worker && !confirmClose && (
                   <Button
                     variant="primary"
                     busy={resource.busy}
-                    onClick={() => execute("close")}
+                    onClick={() => setConfirmClose(true)}
                   >
                     Закрыть заявку
                   </Button>
                 )}
+                {w.state === "accepted" && worker && confirmClose && (
+                  <div className="ticket-close-confirm" role="group" aria-label="Подтверждение закрытия">
+                    <p>Закрыть заявку? После закрытия изменить её будет нельзя.</p>
+                    <div className="mvp-actions">
+                      <Button
+                        variant="primary"
+                        busy={resource.busy}
+                        onClick={async () => {
+                          await execute("close");
+                          setConfirmClose(false);
+                        }}
+                      >
+                        Да, закрыть
+                      </Button>
+                      <Button
+                        disabled={resource.busy}
+                        onClick={() => setConfirmClose(false)}
+                      >
+                        Не закрывать
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
+              {w.state === "in_progress" && worker && checklistLeft > 0 && (
+                <p className="field-hint" id={`${ticketId}-checklist-left`}>
+                  Чтобы передать на приёмку, отметьте обязательные пункты чек-листа
+                  (со звёздочкой): осталось {checklistLeft}.
+                </p>
+              )}
               {w.state === "awaiting_approval" && !w.accountId && (
                 <p className="field-hint">
                   Управляющему нужно выбрать лицевой счёт в условиях работы.

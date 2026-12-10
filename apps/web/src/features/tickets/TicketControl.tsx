@@ -103,7 +103,7 @@ export function TicketControl({
         <>
           <div className="section-heading">
             <h3>Сроки</h3>
-            {staff && !editingDeadline && (
+            {staff && !editingDeadline && !["closed", "rejected"].includes(ticket.status) && (
               <IconButton
                 label="Изменить срок"
                 onClick={() => {

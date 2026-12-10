@@ -184,9 +184,20 @@ type MessageProps = {
 function VisibleMessage({ message, className, role, onDismiss }: MessageProps) {
   const [dismissed, setDismissed] = useState(false);
   if (dismissed) return null;
+  // The request id helps support, not the person reading the message: keep it
+  // out of the sentence and behind a small "Для поддержки" disclosure.
+  const [text, reference] = message.split("\nКод обращения: ");
   return (
     <div className={`${className} ui-message`}>
-      <span role={role}>{message}</span>
+      <span role={role}>
+        {text}
+        {reference && (
+          <details className="ui-message__reference">
+            <summary>Для поддержки</summary>
+            <small>Код обращения: {reference}</small>
+          </details>
+        )}
+      </span>
       <IconButton
         className="ui-message__close"
         label={document.documentElement.lang === "en" ? "Dismiss message" : "Закрыть сообщение"}

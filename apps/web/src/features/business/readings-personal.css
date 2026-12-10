@@ -178,3 +178,13 @@
   .readings-workspace .filter-bar--primary-action .readings-status-control { grid-column: 2; grid-row: 2; }
   .readings-workspace .filter-bar.filter-bar--primary-action .filter-bar-main:has(.readings-submit-trigger) > .filter-bar-actions { grid-column: 3; grid-row: 2; }
 }
+
+/* Rejected reading: the reason and the way to fix it come first. */
+.reading-rejected {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.reading-rejected > p {
+  margin: 0;
+}

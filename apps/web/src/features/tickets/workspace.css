@@ -650,3 +650,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Closing is final: the confirmation replaces the button in place. */
+.ticket-close-confirm {
+  display: grid;
+  gap: 8px;
+  flex-basis: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--neutral-50, #f6f7f9);
+}
+.ticket-close-confirm > p {
+  margin: 0;
+}

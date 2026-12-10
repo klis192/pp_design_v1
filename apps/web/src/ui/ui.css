@@ -538,3 +538,53 @@ label.secondary-button {
   content: " *" / "";
   color: var(--danger-ink);
 }
+
+/* A running action: keep the label (and the accessible name), add a spinner
+   so a slow server answer does not look like a dead, greyed-out button. */
+.ui-button[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
+}
+.ui-button[aria-busy="true"]::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ui-button-spin 0.7s linear infinite;
+}
+.ui-button:not(.ui-button--plain)[aria-busy="true"]::before,
+.ui-icon-button[aria-busy="true"]::before {
+  margin-inline-end: 0;
+}
+.ui-icon-button[aria-busy="true"] > * {
+  display: none;
+}
+@keyframes ui-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-button[aria-busy="true"]::before {
+    animation-duration: 2s;
+  }
+}
+
+.ui-message__reference {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-soft, #5b616e);
+}
+.ui-message__reference > summary {
+  cursor: pointer;
+  width: max-content;
+}
+.ui-message__reference small {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

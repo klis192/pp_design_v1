@@ -462,19 +462,17 @@ export function AccountingWorkspace({
               label: "Действия",
               render: (source) => (
                 <div className="mvp-actions">
-                  <IconButton
-                    label={
+                  <Button
+                    aria-label={
                       source.active ? "Отключить источник" : "Включить источник"
                     }
                     busy={busy}
                     onClick={() => toggleSource(source)}
                   >
                     <ActionIcon name="power" />
-                  </IconButton>
-                  <IconButton
-                    label={
-                      source.tokenConfigured ? "Заменить ключ" : "Создать ключ"
-                    }
+                    {source.active ? "Отключить" : "Включить"}
+                  </Button>
+                  <Button
                     disabled={busy}
                     onClick={() => {
                       setKeySource(source.id);
@@ -483,7 +481,8 @@ export function AccountingWorkspace({
                     }}
                   >
                     <ActionIcon name="key" />
-                  </IconButton>
+                    {source.tokenConfigured ? "Заменить ключ" : "Создать ключ"}
+                  </Button>
                 </div>
               ),
             },

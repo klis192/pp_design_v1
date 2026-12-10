@@ -423,7 +423,8 @@ export function TicketRecord({
               )}
             </dl>
             <TicketControl ticket={ticket} mode="timing" canAcknowledge={model.resource.data.capabilities.execute} onAcknowledge={()=>model.execute("acknowledge")} />
-            {canEditTicket && canAssignTickets && (
+            {/* A closed or cancelled ticket is final: no reassignment. */}
+            {canEditTicket && canAssignTickets && !["closed", "rejected"].includes(ticket.status) && (
               <TicketRoutingEditor ticket={ticket} workflow={model.resource.data.item}
                 options={model.resource.data.routing} onSaved={async () => { await model.resource.load(); await refreshWorkspace(ticket.id); }}/>
             )}

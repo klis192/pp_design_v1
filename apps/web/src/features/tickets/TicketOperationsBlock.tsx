@@ -79,7 +79,9 @@ export function TicketOperationsBlock({
                   disabled={itemKey in pendingChecklistItems || busyAction === `ticket-checklist-${item.id}`}
                   onChange={() => void toggleChecklistItem(ticket.id, item)}
                 >
-                  {item.label}
+                  <span className={item.required ? "required-label" : undefined}>
+                    {item.label}
+                  </span>
                 </Checkbox>
               ) : (
                 <span className="checklist-result">
@@ -89,7 +91,9 @@ export function TicketOperationsBlock({
                     {completed ? "✓" : "·"}
                   </span>
                   <span>
-                    {item.label}
+                    <span className={item.required ? "required-label" : undefined}>
+                      {item.label}
+                    </span>
                     {item.completedByName && <small>{item.completedByName}</small>}
                   </span>
                 </span>

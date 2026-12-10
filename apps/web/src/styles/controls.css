@@ -90,7 +90,7 @@ textarea {
 .text-button {
   border: 0;
   background: transparent;
-  color: var(--danger);
+  color: var(--danger-ink);
   padding: 0;
 }
 

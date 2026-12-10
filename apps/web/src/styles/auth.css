@@ -227,7 +227,7 @@
 .banner--error {
   background: var(--danger-soft);
   border-color: rgba(228, 32, 46, 0.2);
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 
 .banner--notice {

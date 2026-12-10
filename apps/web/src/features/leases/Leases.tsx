@@ -187,7 +187,8 @@ export function Leases() {
               <div className="list-row" key={lease.id}>
                 <div>
                   <strong>{lease.contractNumber}</strong>
-                  <NativeContractType value={lease.contractType} />
+                  {/* The 1С contract kind is an accounting detail for staff. */}
+                  {!isTenant && <NativeContractType value={lease.contractType} />}
                   <p>
                     {isTenant ? (
                       <>

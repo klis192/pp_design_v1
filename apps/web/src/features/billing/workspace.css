@@ -314,7 +314,7 @@
   font-variant-numeric: tabular-nums;
 }
 .billing-collect__legend [data-kind="overdue"] {
-  color: var(--danger);
+  color: var(--danger-ink);
   font-weight: 600;
 }
 .account-statement-month {

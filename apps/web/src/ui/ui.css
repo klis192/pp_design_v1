@@ -527,3 +527,9 @@ label.secondary-button {
     white-space: nowrap;
   }
 }
+
+/* Required fields are marked before submit, not only by the browser. */
+.required-label::after {
+  content: " *" / "";
+  color: var(--danger-ink);
+}

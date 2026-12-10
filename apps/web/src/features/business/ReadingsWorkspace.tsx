@@ -1,3 +1,4 @@
+import { formatFileSize } from "../../shared/format";
 import { DismissibleMessage } from "../../ui";
 import { localDay } from "../../shared/calendar";
 import { ActionIcon } from "./ActionIcon";
@@ -220,20 +221,11 @@ export function ReadingPhotoField({ required }: { required: boolean }) {
         </label>
         {file && (
           <div className="reading-photo-meta">
-            <span>{file.name}</span>
+            {/* Camera file names are technical; size is what the limit is about. */}
+            <span title={file.name}>
+              Фото прибора · {formatFileSize(file.size, "ru")}
+            </span>
             <div className="reading-photo-actions">
-              <IconButton
-                label="Скачать выбранную фотографию"
-                onClick={() => {
-                  void deliverFile(file, file.name).catch(() =>
-                    setError(
-                      "Не удалось сохранить фотографию. Попробуйте ещё раз.",
-                    ),
-                  );
-                }}
-              >
-                <ActionIcon name="download" />
-              </IconButton>
               <IconButton
                 label="Убрать фотографию прибора"
                 onClick={() => {
@@ -289,7 +281,7 @@ export function ReadingPhotoField({ required }: { required: boolean }) {
         className={error ? "reading-photo-error" : "field-hint"}
         role={error ? "alert" : undefined}
       >
-        {error || "JPG, PNG или WebP · до 12 МБ"}
+        {error || "Цифры счётчика должны быть видны целиком · JPG, PNG или WebP до 12 МБ"}
       </small>
     </div>
   );
@@ -414,6 +406,70 @@ function StoredReadingPhoto({
     </div>
   );
 }
+/** The new value with live feedback: previous value, consumption, and a
+ * clear error when it is below the previous one, before anything is sent. */
+function ReadingValueField({
+  previous,
+  unit,
+  unitId,
+  onBelowPrevious,
+}: {
+  previous: number;
+  unit: string;
+  unitId: string;
+  onBelowPrevious: (below: boolean) => void;
+}) {
+  const [raw, setRaw] = useState("");
+  const hintId = `${unitId}-hint`;
+  const value = raw.trim() === "" ? NaN : Number(raw.replace(",", "."));
+  const entered = Number.isFinite(value);
+  const below = entered && value < previous;
+  const number = (n: number) =>
+    n.toLocaleString("ru-RU", { maximumFractionDigits: 3 });
+  const suffix = unit ? ` ${unit}` : "";
+  return (
+    <label>
+      <span>
+        Новое показание
+        {unit && (
+          <>
+            {" "}
+            · <span id={unitId}>{unit}</span>
+          </>
+        )}
+      </span>
+      <Input
+        aria-label="Новое показание"
+        aria-describedby={unit ? `${unitId} ${hintId}` : hintId}
+        aria-invalid={below || undefined}
+        name="value"
+        type="number"
+        min={previous}
+        required
+        step="any"
+        inputMode="decimal"
+        value={raw}
+        onChange={(event) => {
+          setRaw(event.target.value);
+          const next = Number(event.target.value.replace(",", "."));
+          onBelowPrevious(event.target.value.trim() !== "" && Number.isFinite(next) && next < previous);
+        }}
+      />
+      <small
+        id={hintId}
+        className={below ? "reading-photo-error" : "field-hint"}
+        role={below ? "alert" : undefined}
+      >
+        {below
+          ? `Меньше предыдущего показания (${number(previous)}${suffix}). Проверьте цифры на приборе.`
+          : entered
+            ? `Предыдущее ${number(previous)}${suffix} · расход ${number(Number((value - previous).toFixed(3)))}${suffix}`
+            : `Предыдущее ${number(previous)}${suffix}`}
+      </small>
+    </label>
+  );
+}
+
 export function ReadingsWorkspace({
   workerId,
   initialMeterId = "",
@@ -572,6 +628,7 @@ export function ReadingsWorkspace({
   const monthAlreadyAccepted = Boolean(
     readingMonth && latest && latest.period >= readingMonth,
   );
+  const [valueBelowPrevious, setValueBelowPrevious] = useState(false);
   const sendBlocked = Boolean(existingSubmission || monthAlreadyAccepted || sourceConflict);
   const accountRequired = meter?.scope !== "common" && (user.role === "tenant" || Boolean(meter?.sourceId));
   const measurementUnit = meter?.resource ? readingUnits[meter.resource] : "";
@@ -1373,17 +1430,21 @@ export function ReadingsWorkspace({
                     администратору.
                   </p>
                 )}
-                <p className="field-hint">
-                  Предыдущее показание: {latest?.value ?? meter.initialValue}
-                  {measurementUnit ? ` ${measurementUnit}` : ""}.{" "}
-                  {period?.photoRequired ? "Фотография обязательна." : ""}
-                  {nativeLatest && latest === nativeLatest ? ` Подтверждено в 1С: ${readingMonthLabel(nativeLatest.period).toLocaleLowerCase("ru-RU")}.` : ""}
-                </p>
+                {(period?.photoRequired || (nativeLatest && latest === nativeLatest)) && (
+                  <p className="field-hint">
+                    {[
+                      period?.photoRequired ? "Фотография обязательна." : "",
+                      nativeLatest && latest === nativeLatest
+                        ? `${user.role === "tenant" ? "Учтено в расчёте" : "Подтверждено в 1С"}: ${readingMonthLabel(nativeLatest.period).toLocaleLowerCase("ru-RU")}.`
+                        : "",
+                    ].filter(Boolean).join(" ")}
+                  </p>
+                )}
                 {meter.scope === "common" ? <Input name="accountId" type="hidden" value="" /> : <label>
-                  Лицевой счет
+                  Лицевой счёт
                   <Select
                     name="accountId"
-                    aria-label="Лицевой счет"
+                    aria-label="Лицевой счёт"
                     required={accountRequired}
                     defaultValue={
                       accountRequired && availableAccounts.length === 1
@@ -1393,8 +1454,8 @@ export function ReadingsWorkspace({
                   >
                     <option value="">
                       {accountRequired
-                        ? "Выберите ЛС"
-                        : "Без ЛС: внутренний учет"}
+                        ? "Выберите лицевой счёт"
+                        : "Без лицевого счёта"}
                     </option>
                     {availableAccounts.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -1409,28 +1470,13 @@ export function ReadingsWorkspace({
                     </small>
                   )}
                 </label>}
-                <label>
-                  <span>
-                    Новое показание
-                    {measurementUnit && (
-                      <>
-                        {" "}
-                        · <span id={readingUnitId}>{measurementUnit}</span>
-                      </>
-                    )}
-                  </span>
-                  <Input
-                    aria-label="Новое показание"
-                    aria-describedby={
-                      measurementUnit ? readingUnitId : undefined
-                    }
-                    name="value"
-                    type="number"
-                    min={latest?.value ?? meter.initialValue}
-                    required
-                    step="any"
-                  />
-                </label>
+                <ReadingValueField
+                  key={`${meter.id}:${latest?.value ?? meter.initialValue}`}
+                  previous={latest?.value ?? meter.initialValue}
+                  unit={measurementUnit}
+                  unitId={readingUnitId}
+                  onBelowPrevious={setValueBelowPrevious}
+                />
                 <ReadingPhotoField required={Boolean(period?.photoRequired)} />
                 <FileTransferProgress state={transfer.state} />
               </Fragment>
@@ -1444,6 +1490,7 @@ export function ReadingsWorkspace({
                   disabled={
                     !meter ||
                     !period ||
+                    valueBelowPrevious ||
                     (accountRequired && !availableAccounts.length)
                   }
                 >

@@ -83,7 +83,7 @@
   color: var(--neutral-600);
 }
 .dashboard-workspace .dash-status__tab[data-alert] b {
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 .dashboard-workspace .dash-status__tab[aria-pressed="true"] {
   border-color: var(--primary-500);
@@ -322,7 +322,7 @@
 }
 .dashboard-page.dashboard-workspace .dashboard-ticket-urgent {
   margin-left: 8px;
-  color: var(--danger);
+  color: var(--danger-ink);
   font-weight: 600;
 }
 .dashboard-page.dashboard-workspace .dashboard-ticket-assignee {
@@ -330,7 +330,7 @@
   color: var(--ink);
 }
 .dashboard-page.dashboard-workspace .dashboard-ticket-assignee[data-empty] {
-  color: var(--danger);
+  color: var(--danger-ink);
   font-weight: 500;
 }
 .dashboard-page.dashboard-workspace .dashboard-ticket-sla {
@@ -346,7 +346,7 @@
 }
 .dashboard-page.dashboard-workspace
   .dashboard-ticket-sla[data-tone="critical"] {
-  color: var(--danger);
+  color: var(--danger-ink);
   font-weight: 600;
 }
 .dashboard-page.dashboard-workspace .dashboard-tickets > .empty-state {

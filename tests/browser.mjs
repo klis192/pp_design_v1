@@ -1905,7 +1905,7 @@ try {
 
   assert.equal(
     await termsPanel
-      .getByRole("combobox", { name: "Лицевой счет", exact: true })
+      .getByRole("combobox", { name: "Лицевой счёт", exact: true })
       .evaluate((e) => e.required),
     true,
   );

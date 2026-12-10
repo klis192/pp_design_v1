@@ -68,7 +68,7 @@
 
 .dashboard-workspace .dashboard-urgent-count,
 .dashboard-workspace .dashboard-ticket-urgent {
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 
 .dashboard-workspace .dashboard-ticket-list {
@@ -130,7 +130,7 @@
 }
 
 .dashboard-workspace .dashboard-ticket-sla[data-tone="critical"] {
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 
 .dashboard-workspace .dashboard-tickets > .empty-state {

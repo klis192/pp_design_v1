@@ -172,7 +172,7 @@
   color: var(--warning-ink);
 }
 .ticket-path__sla[data-tone="critical"] {
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 
 @keyframes ticket-path-draw {

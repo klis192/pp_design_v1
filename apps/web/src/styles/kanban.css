@@ -180,7 +180,7 @@
   font-weight: 700;
 }
 .ops-error {
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 button:focus-visible,
 select:focus-visible,
@@ -291,7 +291,7 @@ h3 {
   text-decoration: underline;
 }
 .text-button--danger {
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 .primary-button:hover,
 .secondary-button:hover,
@@ -502,7 +502,7 @@ label > span,
 }
 .banner--error,
 .notice--error {
-  color: var(--danger);
+  color: var(--danger-ink);
   background: #fff0ec;
   border: 1px solid var(--danger-line);
 }
@@ -553,4 +553,26 @@ label > span,
 }
 .burger-icon--open i:last-child {
   transform: translateY(-6px) rotate(-45deg);
+}
+.equipment-facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.equipment-facts > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 160px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+.equipment-facts dt {
+  color: var(--ui-muted);
+}
+.equipment-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.equipment-facts .text-button {
+  min-height: 0;
+  padding: 0;
 }

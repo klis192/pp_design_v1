@@ -189,7 +189,7 @@
 }
 .unit-bay__tickets[data-overdue] {
   border-color: var(--danger);
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 .unit-bay__meta {
   font-size: 12px;

@@ -205,6 +205,7 @@ export function MaintenanceProgress() {
       {view === "tasks" ? (
         <Register
           title="Задания ППР"
+          empty="За выбранный период заданий ППР нет. Задания появляются по графикам на вкладке «Графики»; проверьте даты и объект в фильтре."
           rows={resource.data.items.map((i) => ({ ...i, id: i.ticketId }))}
           selectedId={selected}
           onSelect={(i) => {

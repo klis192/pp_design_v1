@@ -461,7 +461,7 @@
   background: #fff0ed;
 }
 .lease-expired small {
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 .field-hint {
   display: block;

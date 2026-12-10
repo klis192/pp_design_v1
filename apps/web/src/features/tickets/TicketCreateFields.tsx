@@ -184,7 +184,7 @@ export function TicketCreateFields({
   return (
     <div className="ticket-create-grid">
       <label className="ticket-create-title">
-        <span>{t.fields.title}</span>
+        <span className="required-label">{t.fields.title}</span>
         <Input
           name="title"
           required
@@ -196,7 +196,7 @@ export function TicketCreateFields({
       <div className="ticket-create-context">
         {dispatcher && <label><span>Источник обращения</span><Select aria-label='Источник обращения' name='sourceChannel' value={ticketForm.sourceChannel??'web'} onChange={change}>{ticketSources.map(source=><option key={source} value={source}>{ticketSourceLabels[source]}</option>)}</Select></label>}
         <label>
-          <span>{t.fields.unit}</span>
+          <span className="required-label">{t.fields.unit}</span>
           <Select
             name="unitId"
             required
@@ -212,7 +212,7 @@ export function TicketCreateFields({
         </label>
         <div className={dispatcher ? "split-grid" : undefined}>
           <label>
-            <span>Тип обращения</span>
+            <span className="required-label">Тип обращения</span>
             <Select
               aria-label="Тип обращения"
               required
@@ -230,7 +230,7 @@ export function TicketCreateFields({
             </Select>
           </label>
           {dispatcher && <label>
-            <span>{t.fields.priority}</span>
+            <span className="required-label">{t.fields.priority}</span>
             <Select
               name="priority"
               required
@@ -296,7 +296,7 @@ export function TicketCreateFields({
       </div>
       <div className="ticket-create-content">
         <label>
-          <span>{t.fields.description}</span>
+          <span className="required-label">{t.fields.description}</span>
           <Textarea
             name="description"
             required

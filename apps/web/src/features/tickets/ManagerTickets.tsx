@@ -15,7 +15,7 @@ import {
   getTicketStatusLabel,
 } from "../../shared/format";
 import { type TicketFilter } from "../../shared/types";
-import { Button, IconButton, Checkbox, Select, Input } from "../../ui";
+import { Button, IconButton, Checkbox, Select, Input, PageAction } from "../../ui";
 import { ActionIcon } from "../business/ActionIcon";
 import { WorkspaceTabs } from "../../ui/WorkspaceTabs";
 import { useWorkspaceViewState } from "../../ui/useWorkspaceViewState";
@@ -151,14 +151,13 @@ function ManagerTicketList({ userId }: { userId: string }) {
           <h2>{managerUi.titles.tickets}</h2>
         </div>
         <WorkspaceHeaderActions>
-          <IconButton
+          <PageAction
             label="Создать заявку"
             variant="primary"
             onClick={() => setManagerScreen("ticket-create")}
             type="button"
-          >
-            <ActionIcon name="plus" />
-          </IconButton>
+            icon={<ActionIcon name="plus" />}
+          />
         </WorkspaceHeaderActions>
       </div>
 

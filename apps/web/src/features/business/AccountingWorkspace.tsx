@@ -287,6 +287,9 @@ export function AccountingWorkspace({
       {view === "accounts" && (
         <Register
           title="Лицевые счета"
+          empty={user.role === "tenant"
+            ? "Лицевые счета появятся, когда договор подключат к расчётам. Если договор уже действует, напишите в чат управляющей компании."
+            : "Лицевых счетов пока нет. Они появляются после обмена с учётной системой."}
           groupBy={groupedAccounts.some(account => account.unitNumber || account.propertyName)
             ? (a) => ({ key: a.unitId ?? a.leaseId, label: accountLocation(a) })
             : undefined}

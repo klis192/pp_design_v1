@@ -16,7 +16,7 @@ import {
   getSlaState,
   getTicketStatusLabel,
 } from "../../shared/format";
-import { Button, IconButton, Select } from "../../ui";
+import { Button, IconButton, Select, PageAction } from "../../ui";
 import "./manager-dashboard.css";
 import { ActionIcon } from "../business/ActionIcon";
 import { ActiveFilters, FilterBar, FilterSearch } from "../business/FilterBar";
@@ -210,13 +210,12 @@ export function ManagerDashboard() {
               )}
             </IconButton>
             {hasPermission(session.user, "tickets.write") && (
-              <IconButton
+              <PageAction
                 label="Создать заявку"
                 variant="primary"
                 onClick={() => setManagerScreen("ticket-create")}
-              >
-                <ActionIcon name="plus" />
-              </IconButton>
+                icon={<ActionIcon name="plus" />}
+              />
             )}
           </WorkspaceHeaderActions>
         </WorkspaceHeaderActionHost.Provider>

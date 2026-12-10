@@ -1,5 +1,5 @@
 import { ActionIcon } from "../business/ActionIcon";
-import { IconButton } from "../../ui";
+import { IconButton, PageAction } from "../../ui";
 import { useWorkspace } from "../../app/WorkspaceContext";
 import { leaseStageOptions } from "../../projectData";
 import { ResponsiveTable } from "../../ResponsiveTable";
@@ -62,18 +62,17 @@ export function ManagerLeases() {
           <h2>{managerUi.titles.leases}</h2>
         </div>
         <WorkspaceHeaderActions>
-          <IconButton
+          <PageAction
             label="Добавить договор"
             variant="primary"
             onClick={() => {
-              cancelAdminEdit("lease");
-              setAdminPanel("lease");
-              setManagerScreen("lease-add");
+            cancelAdminEdit("lease");
+            setAdminPanel("lease");
+            setManagerScreen("lease-add");
             }}
             type="button"
-          >
-            <ActionIcon name="plus" />
-          </IconButton>
+            icon={<ActionIcon name="plus" />}
+          />
         </WorkspaceHeaderActions>
       </div>
       {view !== "handovers" && <FilterBar>

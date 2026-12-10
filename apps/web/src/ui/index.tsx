@@ -70,6 +70,27 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
     );
   },
 );
+/** A page's main action: icon and text on desktop, icon only where the
+ * header is compact. The accessible name always matches the visible text. */
+export const PageAction = forwardRef<
+  HTMLButtonElement,
+  Omit<ButtonProps, "aria-label" | "title"> & { label: string; icon: ReactNode }
+>(function PageAction({ label, icon, className = "", ...props }, ref) {
+  return (
+    <Button
+      {...props}
+      ref={ref}
+      aria-label={label}
+      title={label}
+      className={`ui-page-action ${className}`}
+    >
+      <span className="ui-page-action__icon" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="ui-page-action__text">{label}</span>
+    </Button>
+  );
+});
 export const Input = forwardRef<
   HTMLInputElement,
   InputHTMLAttributes<HTMLInputElement>

@@ -192,6 +192,9 @@ export function DocumentRegistry({
         <>
           <Register
             title="Документы"
+            empty={hasPermission(user, "documents.write")
+              ? "Документов пока нет. Добавьте первый кнопкой «+»."
+              : "Документов пока нет. Здесь появятся договоры, акты и другие файлы по вашему помещению."}
             action={
               hasPermission(user, "documents.write") && (
                 <IconButton

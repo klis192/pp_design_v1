@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FloorPlan } from "../../../../../packages/contracts/src/operations-platform";
 import { ActionIcon } from "../business/ActionIcon";
-import { IconButton } from "../../ui";
+import { IconButton, PageAction } from "../../ui";
 import { DocumentRegistry } from "../business/DocumentRegistry";
 import { useWorkspace } from "../../app/WorkspaceContext";
 import { formatArea } from "../../shared/format";
@@ -73,14 +73,13 @@ export function ManagerObjects() {
           <WorkspaceHeaderActions>
             <PropertySearch token={session.token} properties={propertyOperations} onSelect={(id)=>handleManagerPropertySelect(id,'objects')}/>
             {canManagePortfolio && <>
-            <IconButton
+            <PageAction
               label={locale === "ru" ? "Запустить объект" : "Launch property"}
               variant="primary"
               onClick={() => setManagerScreen("object-launch")}
               type="button"
-            >
-              <ActionIcon name="power" />
-            </IconButton>
+              icon={<ActionIcon name="power" />}
+            />
             <IconButton
               label={managerUi.add}
               onClick={() => {

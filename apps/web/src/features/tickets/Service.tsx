@@ -99,7 +99,7 @@ export function Service() {
       label: "Уведомления",
       count: overview.notifications.filter((item) => item.unread).length,
     },
-    ...(isWorker ? [{ id: "messengers", label: "Связь" }] : []),
+    ...(isWorker ? [{ id: "messengers", label: "Чат" }] : []),
   ];
   const activeView = items.some((item) => item.id === view) ? view : "list";
   useEffect(() => {
@@ -208,7 +208,6 @@ export function Service() {
             <TicketSchedule events={scheduleEvents(filteredTickets, scheduleDay)} day={scheduleDay} setDay={setScheduleDay} onOpen={openTask} />
           ) : <Register
             title={isWorker ? "Мои задания" : "Мои заявки"}
-            action={isWorker && <Button onClick={()=>selectView("handovers")}>Осмотры помещений</Button>}
             rows={visibleTickets}
             searchText={(ticket) =>
               `${ticket.number} ${ticket.title} ${ticket.propertyName ?? ""} ${ticket.unitNumber ?? ""}`
@@ -382,7 +381,7 @@ export function Service() {
         navHost &&
         createPortal(
           <nav
-            className={`mobile-primary-nav personal-primary-nav worker-primary-nav${canReadings ? "" : " worker-primary-nav--two"}`}
+            className={`mobile-primary-nav personal-primary-nav worker-primary-nav${canReadings ? " worker-primary-nav--four" : ""}`}
             aria-label="Разделы сотрудника"
           >
             <Button
@@ -405,10 +404,22 @@ export function Service() {
                 }
                 onClick={() => selectView("readings")}
               >
-                <NavigationIcon name="agenda" />
+                <NavigationIcon name="readings" />
                 <span>Показания</span>
               </Button>
             )}
+            <Button
+              variant="plain"
+              aria-current={
+                !serviceRecordId && activeView === "handovers"
+                  ? "page"
+                  : undefined
+              }
+              onClick={() => selectView("handovers")}
+            >
+              <NavigationIcon name="handovers" />
+              <span>Осмотры</span>
+            </Button>
             <Button
               variant="plain"
               aria-current={
@@ -419,7 +430,7 @@ export function Service() {
               onClick={() => selectView("messengers")}
             >
               <NavigationIcon name="chat" />
-              <span>Связь</span>
+              <span>Чат</span>
             </Button>
           </nav>,
           navHost,

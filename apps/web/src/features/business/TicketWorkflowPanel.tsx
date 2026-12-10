@@ -463,7 +463,7 @@ export function TicketWorkflowView({
               </div>
               {w.state === "awaiting_approval" && !w.accountId && (
                 <p className="field-hint">
-                  Управляющему нужно выбрать ЛС в условиях работы.
+                  Управляющему нужно выбрать лицевой счёт в условиях работы.
                 </p>
               )}
               {reasonAction !== "return" && reasonForm}

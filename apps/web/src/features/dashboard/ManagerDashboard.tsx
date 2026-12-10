@@ -18,6 +18,7 @@ import {
 } from "../../shared/format";
 import { Button, IconButton, Select, PageAction } from "../../ui";
 import "./manager-dashboard.css";
+import { useScrollEdges } from "../../ui/useScrollEdges";
 import { ActionIcon } from "../business/ActionIcon";
 import { ActiveFilters, FilterBar, FilterSearch } from "../business/FilterBar";
 import {
@@ -54,6 +55,7 @@ function decodeFilters(value: Record<string, unknown>): DashboardFilters {
 }
 
 export function ManagerDashboard() {
+  const statusStrip = useScrollEdges<HTMLDivElement>();
   const [mobileActions, setMobileActions] = useState<HTMLDivElement | null>(
     null,
   );
@@ -223,6 +225,7 @@ export function ManagerDashboard() {
 
       <div className="dashboard-status-toolbar">
         <div
+          ref={statusStrip}
           className="dash-status"
           role="group"
           aria-label="Открытые заявки по статусу"

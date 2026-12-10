@@ -257,7 +257,7 @@ try {
     };
   });
   async function navigateManager(label) {
-    const menu = page.getByRole("button", { name: "Меню", exact: true });
+    const menu = page.getByRole("button", { name: "Ещё разделы", exact: true });
     if (await menu.isVisible()) await menu.click();
     const nav = page.locator("#workspace-navigation");
     const button = nav.getByRole("button", {
@@ -934,10 +934,10 @@ try {
   await page
     .getByRole("button", { name: "Закрыть панель", exact: true })
     .click();
-  await page.getByRole("button", { name: "Меню", exact: true }).click();
+  await page.getByRole("button", { name: "Ещё разделы", exact: true }).click();
   assert.equal(
     await page
-      .locator(".mobile-app-bar")
+      .locator(".mobile-primary-nav")
       .getByRole("button", { name: "Закрыть меню", exact: true })
       .getAttribute("aria-expanded"),
     "true",
@@ -945,11 +945,11 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(
     await page
-      .getByRole("button", { name: "Меню", exact: true })
+      .getByRole("button", { name: "Ещё разделы", exact: true })
       .getAttribute("aria-expanded"),
     "false",
   );
-  await page.getByRole("button", { name: "Меню", exact: true }).click();
+  await page.getByRole("button", { name: "Ещё разделы", exact: true }).click();
   await navigateManager("Платежи");
   await page.getByRole("heading", { name: "Платежи", exact: true }).waitFor();
   await capture(page, { path: ".deploy/billing-mobile.png", fullPage: true });
@@ -976,12 +976,12 @@ try {
       "Импорт / экспорт",
       "Профиль",
     ]) {
-      await page.getByRole("button", { name: "Меню", exact: true }).click();
+      await page.getByRole("button", { name: "Ещё разделы", exact: true }).click();
       await navigateManager(section);
       await page.waitForTimeout(100);
       assert.equal(
         await page
-          .getByRole("button", { name: "Меню", exact: true })
+          .getByRole("button", { name: "Ещё разделы", exact: true })
           .getAttribute("aria-expanded"),
         "false",
       );
@@ -1029,7 +1029,7 @@ try {
   await quickNav.getByRole("button", { name: "Главная", exact: true }).click();
   await page.getByRole("heading", { name: "Главная", exact: true }).waitFor();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await quickNav.getByRole("button", { name: "Заявки", exact: true }).click();
+  await quickNav.getByRole("button", { name: /^(?:\d+\+?\s*)?Заявки$/ }).click();
   await page.getByRole("heading", { name: "Заявки", exact: true }).waitFor();
   assert.equal(
     await page.evaluate(() => scrollY),
@@ -1044,7 +1044,7 @@ try {
       .getAttribute("aria-pressed"),
     "true",
   );
-  await quickNav.getByRole("button", { name: "Чат", exact: true }).click();
+  await quickNav.getByRole("button", { name: /^(?:\d+\+?\s*)?Чат$/ }).click();
   await page.getByRole("button", { name: "К списку чатов" }).click();
   assert.equal(await page.locator(".chat-thread-pane").isVisible(), true);
   assert.equal(
@@ -1053,7 +1053,7 @@ try {
   );
   await page.locator(".mvp-thread").first().click();
   assert.equal(await page.locator(".chat-conversation-pane").isVisible(), true);
-  await page.getByRole("button", { name: "Меню", exact: true }).click();
+  await page.getByRole("button", { name: "Ещё разделы", exact: true }).click();
   assert.equal(await page.locator(".mvp-main").getAttribute("inert"), "");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.waitForFunction(
@@ -1785,7 +1785,7 @@ try {
   assert.equal(proofTicketResponse.status(), 201);
   const proofTicket = (await proofTicketResponse.json()).item;
   await page.reload();
-  await page.getByRole("button", { name: "Меню", exact: true }).waitFor();
+  await page.getByRole("button", { name: "Ещё разделы", exact: true }).waitFor();
   await navigateManager("Заявки");
   const ticketSearch = page.getByRole("searchbox", {
     name: "Поиск по номеру, тексту, помещению, заявителю",

@@ -40,7 +40,7 @@ const scopeNames = {
   property: "Объект",
   unit: "Помещение",
   lease: "Договор",
-  account: "Лицевой счет",
+  account: "Лицевой счёт",
 };
 function scopePermissions(
   role: keyof typeof roles,

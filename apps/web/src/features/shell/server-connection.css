@@ -78,3 +78,15 @@
     transition: none;
   }
 }
+
+/* Nothing to report while the server answers: the indicator only appears
+   while connecting or offline, next to the offline banner. */
+.server-connection-indicator[data-connection-state="online"] {
+  display: none;
+}
+
+/* A collapsed notice must not add an empty grid row (and its gap) at the top
+   of every page. */
+.server-connection-disclosure[data-expanded="false"] {
+  display: none;
+}

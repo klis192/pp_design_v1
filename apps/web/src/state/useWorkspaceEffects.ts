@@ -1,6 +1,8 @@
 import { useLiveWorkspace } from "./useLiveWorkspace";
 import { useEffect } from "react";
 import { apiRequest } from "../api/client";
+import { isTransientFailure, retryTransient } from "../api/read-errors";
+import { SESSION_RESTORE_DEFERRED } from "./actions/data";
 import { useBrowserNavigation } from "../navigation";
 import { brand } from "../projectData";
 import {
@@ -252,7 +254,11 @@ export function useWorkspaceEffects(model: WorkspaceModel) {
     let cancelled = false;
     void (async () => {
       try {
-        const token = getAccessToken() ?? (await restoreAuthentication());
+        const token =
+          getAccessToken() ??
+          (await retryTransient(() => restoreAuthentication(), {
+            stopped: () => cancelled,
+          }));
         if (cancelled) return;
         if (token) await hydrateSession(token, { silentAuthFailure: true });
         else setBootstrapping(false);
@@ -262,9 +268,11 @@ export function useWorkspaceEffects(model: WorkspaceModel) {
           setError(
             (failure as { code?: string }).code === "SECURE_SESSION_LOCKED"
               ? "Разблокируйте телефон и повторите вход."
-              : failure instanceof Error
-                ? failure.message
-                : "Не удалось восстановить вход",
+              : isTransientFailure(failure)
+                ? SESSION_RESTORE_DEFERRED
+                : failure instanceof Error
+                  ? failure.message
+                  : "Не удалось восстановить вход",
           );
         }
       }

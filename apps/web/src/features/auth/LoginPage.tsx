@@ -10,7 +10,8 @@ import { useWorkspaceContext } from "../../app/WorkspaceContext";
 import { Button, Input } from "../../ui";
 import { WorkspaceTabs } from "../../ui/WorkspaceTabs";
 import { LoginSitePlan } from "./LoginSitePlan";
-import { getAccessToken } from "../../api/session";
+import { getAccessToken, restoreAuthentication } from "../../api/session";
+import { SESSION_RESTORE_DEFERRED } from "../../state/actions/data";
 import { useEffect, useState, type FormEvent } from "react";
 import { apiRequest } from "../../api/client";
 import {
@@ -164,8 +165,19 @@ export function LoginPage() {
         {error ? (
           <DismissibleMessage message={error} className="banner banner--error" role="alert" />
         ) : null}
-        {error && getAccessToken() && (
-          <Button onClick={() => void hydrateSession(getAccessToken()!)}>
+        {error && (getAccessToken() || error === SESSION_RESTORE_DEFERRED) && (
+          <Button
+            onClick={() =>
+              void (async () => {
+                // In the browser the access token lives in memory; after a
+                // failed restore only the HttpOnly session cookie remains.
+                const token =
+                  getAccessToken() ??
+                  (await restoreAuthentication().catch(() => null));
+                if (token) await hydrateSession(token);
+              })()
+            }
+          >
             Повторить подключение
           </Button>
         )}

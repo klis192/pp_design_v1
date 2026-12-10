@@ -238,17 +238,8 @@ export function TicketRecord({
         views[1],
       ]
     : isTenant
-      ? [
-          views[0],
-          views[2],
-          views[3],
-          views[8],
-          views[4],
-          views[1],
-          views[5],
-          views[6],
-          views[7],
-        ]
+      ? // Links between tickets and work costs are internal to the service team.
+        [views[0], views[2], views[3], views[8], views[4], views[1], views[5]]
       : views;
   const items = orderedViews
     .map((item) => ({
@@ -402,7 +393,7 @@ export function TicketRecord({
                 <dt>{t.fields.tenant}</dt>
                 <dd>{ticket.tenantName ?? "—"}</dd>
               </div>
-              {ticket.createdByName && (
+              {ticket.createdByName && !isTenant && (
                 <div>
                   <dt>{locale === "ru" ? "Зарегистрировал" : "Registered by"}</dt>
                   <dd>{ticket.createdByName}</dd>
@@ -414,7 +405,7 @@ export function TicketRecord({
                   <dd>{model.resource.data.accountNumber}</dd>
                 </div>
               )}
-              {!(canEditTicket && canAssignTickets && model.resource.data.routing && isOpenTicket(ticket.status)) && <div>
+              {!isTenant && !(canEditTicket && canAssignTickets && model.resource.data.routing && isOpenTicket(ticket.status)) && <div>
                 <dt>{t.fields.priority}</dt>
                 <dd>
                   {
@@ -436,7 +427,8 @@ export function TicketRecord({
               <TicketRoutingEditor ticket={ticket} workflow={model.resource.data.item}
                 options={model.resource.data.routing} onSaved={async () => { await model.resource.load(); await refreshWorkspace(ticket.id); }}/>
             )}
-            {!isWorker && (
+            {/* The tenant already sees the deadlines above; the checklist is the team's. */}
+            {!isWorker && !isTenant && (
               <>
                 <div className="register-heading">
                   <h3>{ticket.checklistItems.length ? "Срок и чек-лист" : "Срок"}</h3>

@@ -146,17 +146,22 @@ export const priorityWeight: Record<string, number> = {
   low: 1,
 };
 
+// One rounding rule for every deadline on every screen: hours under a day,
+// whole days under two months, then months ("12 ч", "84 дн.", "3 мес.").
+export const formatDuration = (hours: number, locale: Locale) => {
+  const ru = locale === "ru";
+  if (hours < 24) return `${Math.max(1, Math.ceil(hours))} ${ru ? "ч" : "h"}`;
+  const days = Math.round(hours / 24);
+  if (days < 60) return `${days} ${ru ? "дн." : "d"}`;
+  return `${Math.round(days / 30)} ${ru ? "мес." : "mo"}`;
+};
+
 export const getSlaState = (ticket: Ticket | null, locale: Locale) => {
   const value = slaState(ticket);
   if (value.state === "none") return { tone: "info", label: "Срок не задан" };
   if (value.state === "finished")
     return { tone: "success", label: locale === "ru" ? "Отсчёт срока выполнения остановлен" : "Work timer stopped" };
-  const duration =
-    value.hours > 24
-      ? `${new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US", {
-          maximumFractionDigits: 1,
-        }).format(value.hours / 24)} ${locale === "ru" ? "дн." : "d"}`
-      : `${value.hours} ${locale === "ru" ? "ч" : "h"}`;
+  const duration = formatDuration(value.hours, locale);
   if (value.state === "overdue")
     return { tone: "critical", label: `Просрочено ${duration}` };
   return {

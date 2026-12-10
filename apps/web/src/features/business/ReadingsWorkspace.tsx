@@ -16,7 +16,7 @@ import "./readings-photo.css";
 import "../../ui/personal-register.css";
 import "./readings-personal.css";
 import { ReadingFilters } from "./ReadingFilters";
-import { matchesReadingDelivery, readingDeliveryLabels, readingDeliveryStatus } from "./reading-delivery";
+import { matchesReadingDelivery, readingDeliveryLabels, readingDeliveryStatus, tenantReadingDeliveryLabel } from "./reading-delivery";
 import { isRequestCancelled } from "../../api/read-errors";
 import { cameraAccept } from "../../platform/photo";
 import { PhotoSourceSheet } from "../../platform/PhotoSourceSheet";
@@ -675,6 +675,9 @@ export function ReadingsWorkspace({
           <>
             <Register
               title="Показания"
+              empty={canSubmit
+                ? "Показаний пока нет. Нажмите «Прикрепить показания», чтобы передать первое."
+                : "Показаний пока нет. Они появятся, когда арендаторы или исполнители передадут их в открытом периоде."}
               toolbarAction={submitAction}
               exportOptions={{token,kind:'readings',filters:{status,delivery,...(workerId?{workerId}: {})}}}
               filtersActive={Boolean(status || delivery)}
@@ -750,12 +753,12 @@ export function ReadingsWorkspace({
                     </>
                   ),
                 },
-                {
+                ...(user.role === "tenant" ? [] : [{
                   key: "delivery",
                   label: "Передача в 1С",
                   optional: true,
-                  render: (s) => <span className="reading-delivery" data-state={readingDeliveryStatus(s)}>{readingDeliveryLabels[readingDeliveryStatus(s)]}</span>,
-                },
+                  render: (s: (typeof data.submissions)[number]) => <span className="reading-delivery" data-state={readingDeliveryStatus(s)}>{readingDeliveryLabels[readingDeliveryStatus(s)]}</span>,
+                }]),
                 {
                   key: "date",
                   label: "Отправлено",
@@ -766,6 +769,7 @@ export function ReadingsWorkspace({
               filters={
                 <div className="readings-status-control" data-active={status || delivery ? true : undefined}>
                 <ReadingFilters
+                  showDelivery={user.role !== "tenant"}
                   status={status}
                   delivery={delivery}
                   onChange={selection => { setStatus(selection.status); setDelivery(selection.delivery); }}
@@ -865,7 +869,7 @@ export function ReadingsWorkspace({
           <dl className="business-stats">
             <div>
               <dt>Единица измерения</dt>
-              <dd>{meterMeasurementLabel(data.meters.find(m => m.id === current.meterId)?.measurementUnit)}</dd>
+              <dd>{((label) => user.role === "tenant" ? label.replace(/ в 1С$/, "") : label)(meterMeasurementLabel(data.meters.find(m => m.id === current.meterId)?.measurementUnit))}</dd>
             </div>
             <div>
               <dt>Предыдущее</dt>
@@ -890,9 +894,9 @@ export function ReadingsWorkspace({
               <span>{reviewLabels[current.status]}</span>
               {current.status !== "pending" && current.reviewedAt && <time dateTime={current.reviewedAt}>{readingEventTime(current.reviewedAt)}</time>}
             </li>
-            {current.status === "accepted" && current.sourceId && (
+            {current.status === "accepted" && current.sourceId && (user.role !== "tenant" || tenantReadingDeliveryLabel(readingDeliveryStatus(current))) && (
               <li>
-                <span className="reading-delivery" data-state={readingDeliveryStatus(current)}>{readingDeliveryLabels[readingDeliveryStatus(current)]}</span>
+                <span className="reading-delivery" data-state={readingDeliveryStatus(current)}>{user.role === "tenant" ? tenantReadingDeliveryLabel(readingDeliveryStatus(current)) : readingDeliveryLabels[readingDeliveryStatus(current)]}</span>
                 {readingDeliveryStatus(current) === "transferred" && current.accountingTransferredAt && <time dateTime={current.accountingTransferredAt}>{readingEventTime(current.accountingTransferredAt)}</time>}
               </li>
             )}

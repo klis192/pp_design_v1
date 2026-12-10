@@ -346,18 +346,23 @@ export function TicketWorkflowView({
                     </dd>
                   </div>
                 )}
-                <div>
-                  <dt>Фото до работы</dt>
-                  <dd>
-                    {w.requireBeforePhoto ? "Обязательно" : "Не обязательно"}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Фото результата</dt>
-                  <dd>
-                    {w.requireAfterPhoto ? "Обязательно" : "Не обязательно"}
-                  </dd>
-                </div>
+                {/* Photo requirements instruct the executor, not the tenant. */}
+                {user.role !== "tenant" && (
+                  <>
+                    <div>
+                      <dt>Фото до работы</dt>
+                      <dd>
+                        {w.requireBeforePhoto ? "Обязательно" : "Не обязательно"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Фото результата</dt>
+                      <dd>
+                        {w.requireAfterPhoto ? "Обязательно" : "Не обязательно"}
+                      </dd>
+                    </div>
+                  </>
+                )}
               </dl>
               {resource.data.execution?.startedAt && (
                 <dl className="business-stats ticket-execution-times">

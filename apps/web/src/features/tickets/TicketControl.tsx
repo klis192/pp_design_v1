@@ -4,6 +4,7 @@ import { apiRequest } from "../../api/client";
 import { Button, IconButton, Input, Select, Textarea } from "../../ui";
 import { ActionIcon, Feedback, useResource } from "../business/shared";
 import type { Ticket } from "../../shared/types";
+import { formatDuration } from "../../shared/format";
 import type {
   TicketRelations,
   TicketSla,
@@ -135,10 +136,7 @@ export function TicketControl({
                     )}
                     {metric?.overdue && (
                       <span className="ticket-clock-breach">
-                        Просрочено{" "}
-                        {metric.overdueMinutes >= 1440
-                          ? `${Math.round(metric.overdueMinutes / 144) / 10} дн.`
-                          : `${Math.ceil(metric.overdueMinutes / 60)} ч`}
+                        Просрочено {formatDuration(metric.overdueMinutes / 60, "ru")}
                       </span>
                     )}
                   </dd>

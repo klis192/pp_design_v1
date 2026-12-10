@@ -452,7 +452,7 @@ export function ReadingsWorkspace({
     [periodDates, setPeriodDates] = useState(() =>
       monthBounds(localDay().slice(0, 7)),
     ),
-    [reviewAccepted, setReviewAccepted] = useState(true),
+    [reviewAccepted, setReviewAccepted] = useState<boolean | null>(null),
     [status, setStatus] = useState(""),
     [delivery, setDelivery] = useState("");
   const canSubmit = hasPermission(user, "readings.submit");
@@ -506,7 +506,7 @@ export function ReadingsWorkspace({
   }, [readingNotification?.requestId]);
   useEffect(() => {
     queuedPhoto.current=null;
-    setReviewAccepted(true);
+    setReviewAccepted(null);
     setReviewDirty(false);
     setPhotoEditing(false);
     setPhotoDirty(false);
@@ -1101,11 +1101,14 @@ export function ReadingsWorkspace({
                   <Select
                     name="accepted"
                     aria-label="Решение инженера"
-                    value={String(reviewAccepted)}
+                    required
+                    value={reviewAccepted === null ? "" : String(reviewAccepted)}
                     onChange={(e) =>
-                      setReviewAccepted(e.target.value === "true")
+                      setReviewAccepted(e.target.value === "" ? null : e.target.value === "true")
                     }
                   >
+                    {/* No preselected decision: an unnoticed default accepted anomalies into accounting. */}
+                    <option value="">Выберите решение</option>
                     <option value="true">Принять</option>
                     <option value="false">
                       Отклонить и запросить повторный ввод
@@ -1116,7 +1119,7 @@ export function ReadingsWorkspace({
                   Обоснование
                   <Textarea
                     name="reason"
-                    required={current.anomaly || !reviewAccepted}
+                    required={current.anomaly || reviewAccepted === false}
                     maxLength={10000}
                   />
                 </label>

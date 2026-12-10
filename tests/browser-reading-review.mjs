@@ -123,6 +123,12 @@ test("Reading review keeps its mobile action visible and accepted anomalies reta
           assert.equal(requests.length, 0, "Blank anomaly reason is still blocked by native HTML validation");
           assert.equal(await explanation.evaluate(el => el.validity.valueMissing), true);
           await explanation.fill(reason);
+          const decision = panel.getByRole("combobox", { name: "Решение инженера", exact: true });
+          assert.equal(await decision.inputValue(), "", "No decision is preselected for an anomalous reading");
+          await action.click();
+          assert.equal(requests.length, 0, "Saving without an explicit decision is blocked");
+          assert.equal(await decision.evaluate(el => el.validity.valueMissing), true);
+          await decision.selectOption("true");
           await page.screenshot({ path: path.join(directory, `pending-action-${width}.png`), fullPage: true });
           await action.click();
           await panel.getByText("Решение: " + reason, { exact: true }).waitFor();

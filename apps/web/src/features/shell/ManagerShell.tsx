@@ -45,6 +45,11 @@ export function ManagerShell({
     notice,
     setNotice,
   } = useWorkspace();
+  const userScope =
+    session.user.role === "admin"
+      ? "Все объекты"
+      : (overview.properties.find((p) => p.id === session.user.propertyId)
+          ?.name ?? "Объект не назначен");
   const screenLabel = (screen: keyof typeof managerUi.nav) =>
     screen === "import" && !canUseImport(session.user, overview)
       ? locale === "ru" ? "Экспорт" : "Export"
@@ -162,16 +167,13 @@ export function ManagerShell({
               sidebarIdentity={
                 <>
                   <RoleAvatar role={session.user.role} size={32} />
-                  <span className="mvp-user__identity">
+                  <span
+                    className="mvp-user__identity"
+                    title={`${session.user.fullName}\n${t.roles[session.user.role]} · ${userScope}`}
+                  >
                     <strong>{session.user.fullName}</strong>
-                    <small>
-                      {t.roles[session.user.role]} ·{" "}
-                      {session.user.role === "admin"
-                        ? "Все объекты"
-                        : (overview.properties.find(
-                            (p) => p.id === session.user.propertyId,
-                          )?.name ?? "Объект не назначен")}
-                    </small>
+                    <small>{t.roles[session.user.role]}</small>
+                    <small>{userScope}</small>
                   </span>
                 </>
               }

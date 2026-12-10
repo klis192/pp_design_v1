@@ -80,15 +80,19 @@
   min-width: 0;
   gap: 2px;
 }
+.mvp-user__identity strong,
+.mvp-user__identity small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .mvp-user__identity strong {
   font-size: 13px;
   line-height: 18px;
-  overflow-wrap: anywhere;
 }
 .mvp-user__identity small {
   font-size: 12px;
   line-height: 16px;
-  overflow-wrap: anywhere;
 }
 .mobile-app-bar h1 {
   flex: 1;

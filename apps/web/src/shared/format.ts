@@ -42,6 +42,22 @@ export const formatCompactMoney = (value: number, locale: Locale) =>
     maximumFractionDigits: 1,
   }).format(value);
 
+/** "53,6 %" in Russian, "53.6%" in English: one rule for every share. */
+export const formatPercent = (value: number | null | undefined, locale: Locale) =>
+  value == null || !Number.isFinite(Number(value))
+    ? "—"
+    : `${new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US", { maximumFractionDigits: 1 }).format(Number(value))}${locale === "ru" ? "\u00a0%" : "%"}`;
+
+/** Russian numbers read as "+7 912 345-67-89"; anything else stays as stored. */
+export const formatPhone = (value: string | null | undefined) => {
+  if (!value) return "—";
+  const digits = value.replace(/\D/g, "");
+  const ru = digits.length === 11 && /^[78]/.test(digits) ? digits.slice(1) : digits.length === 10 && digits.startsWith("9") ? digits : "";
+  return ru
+    ? `+7 ${ru.slice(0, 3)} ${ru.slice(3, 6)}-${ru.slice(6, 8)}-${ru.slice(8)}`
+    : value;
+};
+
 export const formatArea = (value: number, locale: Locale) =>
   `${new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US", {
     maximumFractionDigits: 0,
@@ -160,7 +176,8 @@ export const getSlaState = (ticket: Ticket | null, locale: Locale) => {
   const value = slaState(ticket);
   if (value.state === "none") return { tone: "info", label: "Срок не задан" };
   if (value.state === "finished")
-    return { tone: "success", label: locale === "ru" ? "Отсчёт срока выполнения остановлен" : "Work timer stopped" };
+    // Neutral, not green: a closed ticket may still have missed its deadline.
+    return { tone: "info", label: locale === "ru" ? "Срок больше не отслеживается" : "Deadline no longer tracked" };
   const duration = formatDuration(value.hours, locale);
   if (value.state === "overdue")
     return { tone: "critical", label: `Просрочено ${duration}` };

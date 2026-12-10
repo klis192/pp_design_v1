@@ -334,7 +334,7 @@ export function Operations(props: Props) {
               columns={[
                 {
                   key: "name",
-                  label: "Название",
+                  label: tab === "users" ? "Имя" : "Название",
                   render: (r) => <strong>{r.name ?? r.fullName}</strong>,
                 },
                 {
@@ -347,7 +347,7 @@ export function Operations(props: Props) {
                 },
                 {
                   key: "context",
-                  label: "Контекст",
+                  label: tab === "users" ? "Роль" : "Контекст",
                   render: (r) =>
                     r.unitId
                       ? `Помещение ${unitName(r.unitId)}`
@@ -361,7 +361,7 @@ export function Operations(props: Props) {
                 },
                 {
                   key: "status",
-                  label: "Состояние",
+                  label: tab === "users" ? "Статус" : "Состояние",
                   render: (r) =>
                     tab === "plans"
                       ? `${r.active ? "По расписанию" : "Приостановлен"} · ${r.nextDate}`

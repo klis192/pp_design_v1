@@ -459,10 +459,10 @@ function ExportList({ inTabs = false }: { inTabs?: boolean }) {
         <ResponsiveTable className="mvp-table">
           <thead>
             <tr>
-              <th>{ui.exports}</th>
-              <th>{ui.scope}</th>
+              <th>{locale === "ru" ? "Выгрузка" : "Export"}</th>
+              <th>{locale === "ru" ? "Содержимое" : "Contents"}</th>
               <th>{ui.cadence}</th>
-              <th>Status</th>
+              <th>{locale === "ru" ? "Статус" : "Status"}</th>
               <th>{locale === "ru" ? "Обновлено" : "Updated"}</th>
               <th>{t.fields.document}</th>
             </tr>

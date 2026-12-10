@@ -1,3 +1,4 @@
+import { formatPercent } from "../../shared/format";
 import { useWorkspace } from "../../app/WorkspaceContext";
 import { formatBillingMoney } from "./format";
 export function BillingForecast() {
@@ -7,7 +8,7 @@ export function BillingForecast() {
       <dl className="billing-summary billing-summary--three">
         <div>
           <dt>Доля операционных расходов</dt>
-          <dd>{overview.finance.opexRatio}%</dd>
+          <dd>{formatPercent(overview.finance.opexRatio, locale)}</dd>
         </div>
         <div>
           <dt>Чистый операционный доход</dt>

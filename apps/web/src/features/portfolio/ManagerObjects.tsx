@@ -4,7 +4,7 @@ import { ActionIcon } from "../business/ActionIcon";
 import { IconButton, PageAction } from "../../ui";
 import { DocumentRegistry } from "../business/DocumentRegistry";
 import { useWorkspace } from "../../app/WorkspaceContext";
-import { formatArea } from "../../shared/format";
+import { formatArea, formatPercent } from "../../shared/format";
 import { Select } from "../../ui";
 import { WorkspaceTabs } from "../../ui/WorkspaceTabs";
 import { WorkspaceHeaderActions } from "../../ui/WorkspaceHeaderActions";
@@ -157,7 +157,7 @@ export function ManagerObjects() {
           <div className="portfolio-summary">
             <span>{activeProperty.address}</span>
             <span>Класс {activeProperty.warehouseClass}</span>
-            <span>Заполняемость {activeProperty.occupancy}%</span>
+            <span>Заполняемость {formatPercent(activeProperty.occupancy, locale)}</span>
             <span>Открытых заявок: {activeProperty.openTicketCount}</span>
           </div>
         )}
@@ -219,15 +219,17 @@ export function ManagerObjects() {
                         <strong>{item.label}</strong>
                         <small>
                           {formatArea(item.area, locale)} ·{" "}
-                          {Math.round(
-                            (item.area /
-                              Math.max(
-                                1,
-                                selectedPropertySnapshot.rentableArea,
-                              )) *
-                              100,
+                          {formatPercent(
+                            Math.round(
+                              (item.area /
+                                Math.max(
+                                  1,
+                                  selectedPropertySnapshot.rentableArea,
+                                )) *
+                                100,
+                            ),
+                            locale,
                           )}
-                          %
                         </small>
                       </div>
                     </div>

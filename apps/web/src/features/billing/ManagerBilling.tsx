@@ -12,8 +12,7 @@ import { useWorkspace } from "../../app/WorkspaceContext";
 import {
   formatDate,
   formatDateTime,
-  reconciliationLabel,
-} from "../../shared/format";
+  reconciliationLabel, formatPercent } from "../../shared/format";
 import { Badge, Button, IconButton, Input, Select } from "../../ui";
 import { WorkspaceTabs } from "../../ui/WorkspaceTabs";
 import { WorkspaceHeaderActions } from "../../ui/WorkspaceHeaderActions";
@@ -235,7 +234,7 @@ export function ManagerBilling() {
               <dl className="billing-summary">
                 <div>
                   <dt>Собираемость</dt>
-                  <dd>{billingReconciliation.summary.collectionRate}%</dd>
+                  <dd>{formatPercent(billingReconciliation.summary.collectionRate, locale)}</dd>
                 </div>
                 <div>
                   <dt>Остаток</dt>

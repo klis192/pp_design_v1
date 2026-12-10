@@ -322,12 +322,12 @@ export function AccountingWorkspace({
           columns={[
             {
               key: "number",
-              label: "ЛС",
+              label: "Лицевой счёт",
               render: (a) => <strong>{a.number}</strong>,
             },
             {
               key: "balance",
-              label: "Остаток по ЛС",
+              label: "Остаток",
               align: "end",
               render: (a) => {
                 const statement = latestStatements.get(a.id);
@@ -339,11 +339,17 @@ export function AccountingWorkspace({
                 ) : "Выписки пока нет";
               },
             },
-            {
-              key: "source",
-              label: "Источник учёта",
-              render: (a) => sourceName(a.sourceId),
-            },
+            // Which accounting base issued the account matters to staff only.
+            ...(user.role === "tenant"
+              ? []
+              : [
+                  {
+                    key: "source",
+                    label: "Учётная система",
+                    render: (a: (typeof groupedAccounts)[number]) =>
+                      sourceName(a.sourceId),
+                  },
+                ]),
             {
               key: "lease",
               label: "Договор",
@@ -361,7 +367,7 @@ export function AccountingWorkspace({
             },
             {
               key: "period",
-              label: "Период ЛС",
+              label: "Срок действия",
               render: (a) =>
                 `${date(a.validFrom)} — ${a.validTo ? date(a.validTo) : "бессрочно"}`,
               optional: true,
@@ -664,7 +670,7 @@ export function AccountingWorkspace({
                     optional: true,
                   },
                 ]}
-                empty="Источник ещё не передал начисления по этому ЛС."
+                empty="Начислений по этому лицевому счёту пока нет."
               />
               {data.statements
                 .filter(

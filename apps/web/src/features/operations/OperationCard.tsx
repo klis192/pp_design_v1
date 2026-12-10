@@ -1,3 +1,4 @@
+import { formatPhone } from "../../shared/format";
 import { calendarDate } from "../../shared/calendar";
 import { Disclosure } from "../../ui/Disclosure";
 import { useState } from "react";
@@ -397,7 +398,7 @@ export function OperationCard({
           {tab === "users" && (
             <>
               <p>
-                {row.email || "Без email"} · {row.phone || "Без телефона"}
+                {row.email || "Без email"} · {row.phone ? formatPhone(row.phone) : "Без телефона"}
               </p>
               <p>
                 {roleNames[row.role]}

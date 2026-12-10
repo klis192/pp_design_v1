@@ -5,6 +5,7 @@ import { Button, IconButton, Input, Select, Textarea } from "../../ui";
 import { ActionIcon, Feedback, useResource } from "../business/shared";
 import type { Ticket } from "../../shared/types";
 import { formatDuration } from "../../shared/format";
+import { isOpenTicket } from "../../../../../packages/contracts/src/domain.js";
 import type {
   TicketRelations,
   TicketSla,
@@ -136,7 +137,10 @@ export function TicketControl({
                     )}
                     {metric?.overdue && (
                       <span className="ticket-clock-breach">
-                        Просрочено {formatDuration(metric.overdueMinutes / 60, "ru")}
+                        {metric.finishedAt ||
+                        (clock === "completion" && !isOpenTicket(ticket.status))
+                          ? `${clock === "reaction" ? "Ответили" : "Выполнено"} с опозданием на ${formatDuration(metric.overdueMinutes / 60, "ru")}`
+                          : `Просрочено ${formatDuration(metric.overdueMinutes / 60, "ru")}`}
                       </span>
                     )}
                   </dd>

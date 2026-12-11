@@ -2,6 +2,7 @@ import {
   forwardRef,
   useId,
   useState,
+  useSyncExternalStore,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type InputHTMLAttributes,
@@ -10,6 +11,8 @@ import {
   type TextareaHTMLAttributes,
 } from "react";
 import "./ui.css";
+import { READ_OFFLINE_MESSAGE } from "../api/read-errors";
+import { serverConnection } from "../platform/server-connection";
 import "./form-layout.css";
 export { Checkbox } from "./Checkbox";
 
@@ -215,6 +218,13 @@ function VisibleMessage({ message, className, role, onDismiss }: MessageProps) {
 }
 
 export function DismissibleMessage(props: MessageProps) {
+  const connection = useSyncExternalStore(
+    serverConnection.subscribe,
+    serverConnection.get,
+  );
+  // One «Нет связи» notice covers every screen part that could not load.
+  if (props.message?.includes(READ_OFFLINE_MESSAGE) && connection === "offline")
+    return null;
   return props.message ? <VisibleMessage key={props.message} {...props} /> : null;
 }
 

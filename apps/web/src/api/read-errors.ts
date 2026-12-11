@@ -94,6 +94,11 @@ function errorName(error: unknown) {
     : undefined;
 }
 
+// A read that could not reach the server. While the app knows it is offline,
+// the one «Нет связи» notice explains it and this message stays hidden.
+export const READ_OFFLINE_MESSAGE =
+  "Не удалось загрузить данные: нет связи с сервером. Повторите, когда связь появится.";
+
 export function normalizeRequestError(error: unknown, signal?: AbortSignal) {
   if (error instanceof ApiError) return error;
   if (isRequestCancelled(error, signal))

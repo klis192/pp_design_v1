@@ -112,6 +112,11 @@ export function LoginPage() {
     }
   }
 
+  // The 2FA code step is its own screen: no "who are you" tabs, a hint where
+  // the code comes from and a way back.
+  const secondStep =
+    (authMode === "staff" && (staffAuthStep === "mfa" || staffAuthStep === "mfa-enroll")) ||
+    (authMode === "tenant" && tenantPasswordMode && Boolean(tenantPasswordMfa));
   return (
     <main className="auth-shell auth-shell--mvp">
       <LoginSitePlan />
@@ -121,7 +126,7 @@ export function LoginPage() {
             <div>
               <strong>{productBrand.name}</strong>
               <span>
-                {isMobileApp ? mobileAudience : productBrand.subtitle}
+                {isMobileApp ? mobileAudience : productBrand.tagline}
               </span>
             </div>
           </div>
@@ -131,7 +136,9 @@ export function LoginPage() {
           <p>
             {tenantConnectionOpen
               ? "Подключить мессенджер"
-              : authMode === "staff"
+              : secondStep
+                ? "Подтверждение входа"
+                : authMode === "staff"
                 ? t.auth.staffTitle
                 : tenantPasswordMode
                   ? "Вход с паролем"
@@ -140,6 +147,7 @@ export function LoginPage() {
         </div>
 
         {!tenantConnectionOpen &&
+          !secondStep &&
           (!isMobileApp ||
             (mobileAllowsPhoneLogin && mobileAllowsPasswordLogin)) && (
             <WorkspaceTabs
@@ -263,12 +271,21 @@ export function LoginPage() {
                     </a>
                   </>
                 ) : null}
+                {staffAuthStep === "mfa" && (
+                  <p className="auth-inline-copy">
+                    Откройте приложение для одноразовых кодов (Яндекс Ключ,
+                    Google Authenticator или другое, где вы настраивали вход) и
+                    введите 6 цифр для bytrix.
+                  </p>
+                )}
                 <label>
-                  <span>{t.auth.mfaCode}</span>
+                  <span>Код из приложения</span>
                   <Input
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     pattern="[0-9]{6}"
+                    maxLength={6}
+                    autoFocus
                     required
                     name="code"
                     onChange={handleFieldChange(setStaffMfaForm)}
@@ -282,6 +299,18 @@ export function LoginPage() {
                   type="submit"
                 >
                   {t.auth.verifyMfa}
+                </Button>
+                <Button
+                  variant="text"
+                  className="text-button text-button--neutral"
+                  type="button"
+                  disabled={busyAction === "staff-mfa"}
+                  onClick={() => {
+                    setStaffMfaForm((current) => ({ ...current, code: "" }));
+                    setStaffAuthStep("password");
+                  }}
+                >
+                  ← Назад к паролю
                 </Button>
               </form>
             ) : null}
@@ -414,15 +443,18 @@ export function LoginPage() {
               {tenantPasswordMode ? (
                 <label>
                   <span>
-                    {tenantPasswordMfa ? t.auth.mfaCode : t.auth.password}
+                    {tenantPasswordMfa ? "Код из приложения" : t.auth.password}
                   </span>
                   <Input
+                    // A new field for the code, so it takes the focus.
+                    key={tenantPasswordMfa ? "code" : "password"}
                     name={tenantPasswordMfa ? "code" : "password"}
                     type={tenantPasswordMfa ? "text" : "password"}
                     autoComplete={
                       tenantPasswordMfa ? "one-time-code" : "current-password"
                     }
                     inputMode={tenantPasswordMfa ? "numeric" : undefined}
+                    autoFocus={Boolean(tenantPasswordMfa)}
                     pattern={tenantPasswordMfa ? "[0-9]{6}" : undefined}
                     maxLength={tenantPasswordMfa ? 6 : 256}
                     required
@@ -473,6 +505,12 @@ export function LoginPage() {
                     ? t.auth.verifyOtp
                     : t.auth.requestOtp}
               </Button>
+              {tenantPasswordMfa && (
+                <p className="auth-delivery-hint">
+                  Введите 6 цифр из приложения для одноразовых кодов, где вы
+                  настраивали вход в bytrix.
+                </p>
+              )}
               {!tenantPasswordMode && !tenantOtpRequested && (
                 <p className="auth-delivery-hint">
                   Код придёт в подключённый Telegram или VK.
@@ -485,7 +523,8 @@ export function LoginPage() {
               className="text-button"
               disabled={tenantPasswordBusy}
               onClick={() => {
-                setTenantPasswordMode((value) => !value);
+                // From the code step go back to the password, not to SMS.
+                if (!tenantPasswordMfa) setTenantPasswordMode((value) => !value);
                 setTenantPassword("");
                 setTenantPasswordMfa("");
                 setTenantPasswordCode("");
@@ -493,9 +532,9 @@ export function LoginPage() {
                 setNotice("");
               }}
             >
-              {tenantPasswordMode ? "Получить код" : "Войти с паролем"}
+              {tenantPasswordMfa ? "← Назад к паролю" : tenantPasswordMode ? "Получить код" : "Войти с паролем"}
             </Button>
-            <div className="auth-connect-link">
+            {!tenantPasswordMfa && <div className="auth-connect-link">
               <span>Впервые здесь?</span>
               <Button
                 variant="text"
@@ -510,7 +549,7 @@ export function LoginPage() {
               >
                 Подключить мессенджер
               </Button>
-            </div>
+            </div>}
           </>
         )}
       </section>

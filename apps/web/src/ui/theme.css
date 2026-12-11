@@ -520,7 +520,8 @@ a:focus-visible {
 @media (min-width: 900px) {
   .auth-shell--mvp {
     display: grid;
-    grid-template-columns: minmax(380px, 47%) minmax(0, 1fr);
+    /* The form, not the decoration, is the larger half. */
+    grid-template-columns: minmax(340px, 40%) minmax(0, 1fr);
     align-items: center;
     justify-items: center;
     min-height: 100vh;
@@ -582,7 +583,11 @@ a:focus-visible {
     color: var(--neutral-800);
   }
   .login-card {
-    width: min(380px, calc(100% - 64px));
+    width: min(440px, calc(100% - 64px));
+    padding: 40px;
+    border-radius: var(--radius-2xl);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(16, 24, 40, 0.08));
   }
 }
 @media (max-width: 899px) {

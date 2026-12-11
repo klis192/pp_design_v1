@@ -5,10 +5,13 @@ export const brand = {
   ru: {
     name: "bytrix",
     subtitle: "Управление недвижимостью",
+    // One line about the product on the sign-in screen, phone and desktop.
+    tagline: "Аренда и эксплуатация складской недвижимости",
   },
   en: {
     name: "bytrix",
     subtitle: "warehouse real-estate operations platform",
+    tagline: "Warehouse leasing and operations",
   },
 };
 
@@ -36,7 +39,7 @@ export const copy = {
       requestOtp: "Запросить код",
       verifyOtp: "Подтвердить вход",
       mfaCode: "Код 2FA",
-      verifyMfa: "Подтвердить 2FA",
+      verifyMfa: "Подтвердить вход",
       forgotPassword: "Забыли пароль?",
       resetTitle: "Восстановление пароля",
       resetHint:

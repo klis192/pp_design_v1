@@ -181,6 +181,13 @@ export function TicketCreateFields({
     });
   };
   const requiredVisit = selectedType?.requiredFields.includes("preferredVisit");
+  // Said in text under the field, not only by the browser's own bubble.
+  const visitOrderError =
+    ticketForm.preferredVisit?.from &&
+    ticketForm.preferredVisit?.to &&
+    Date.parse(ticketForm.preferredVisit.to) <= Date.parse(ticketForm.preferredVisit.from)
+      ? "Окончание должно быть позже начала"
+      : "";
   return (
     <div className="ticket-create-grid">
       <label className="ticket-create-title">
@@ -332,8 +339,15 @@ export function TicketCreateFields({
               }
               min={localTime(ticketForm.preferredVisit?.from)}
               value={localTime(ticketForm.preferredVisit?.to)}
+              aria-invalid={visitOrderError ? true : undefined}
+              aria-describedby={visitOrderError ? "ticket-visit-order" : undefined}
               onChange={(event) => setVisit("to", event.target.value)}
             />
+            {visitOrderError && (
+              <small id="ticket-visit-order" className="ui-field-error" role="alert">
+                {visitOrderError}
+              </small>
+            )}
           </label>
         </div>
         <label>

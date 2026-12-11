@@ -125,7 +125,7 @@ export function TicketControl({
                   </dt>
                   <dd>
                     {clock === "reaction" && !sla?.tracking
-                      ? "Не отслеживалась"
+                      ? "Не задан"
                       : date(metric?.dueAt ?? null)}
                     {metric?.finishedAt && (
                       <span className="field-hint">

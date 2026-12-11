@@ -21670,14 +21670,16 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/ticket-catalog.js",
-          "sha256": "d46a23a349ee8c071137d19136a99735a21dba1c4cc36d7297762b9b31b9da67",
+          "sha256": "2d3f6d61b1b52c343460a3ea105d5caa35821b29b7d9fd497e2f6fb2c8131a7b",
           "evidence": {
             "kind": "literal",
             "value": "/api/ticket-types"
           }
         },
         "x-authorization": "Live session plus current role ceiling, explicit permissions and record/context ACL. The handler's permission vocabulary is informational, not a list that all callers must satisfy simultaneously.",
-        "x-handler-permission-vocabulary": [],
+        "x-handler-permission-vocabulary": [
+          "services.write"
+        ],
         "x-response-schema-status": "open: handler response has no centrally registered runtime schema",
         "x-request-schema-status": "no centrally registered JSON body DTO; bodyless route",
         "x-api-entry": "legacy"
@@ -21755,14 +21757,16 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/ticket-catalog.js",
-          "sha256": "d46a23a349ee8c071137d19136a99735a21dba1c4cc36d7297762b9b31b9da67",
+          "sha256": "2d3f6d61b1b52c343460a3ea105d5caa35821b29b7d9fd497e2f6fb2c8131a7b",
           "evidence": {
             "kind": "literal",
             "value": "/api/ticket-types"
           }
         },
         "x-authorization": "Live session plus current role ceiling, explicit permissions and record/context ACL. The handler's permission vocabulary is informational, not a list that all callers must satisfy simultaneously.",
-        "x-handler-permission-vocabulary": [],
+        "x-handler-permission-vocabulary": [
+          "services.write"
+        ],
         "x-response-schema-status": "open: handler response has no centrally registered runtime schema",
         "requestBody": {
           "required": true,
@@ -21849,14 +21853,16 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/ticket-catalog.js",
-          "sha256": "d46a23a349ee8c071137d19136a99735a21dba1c4cc36d7297762b9b31b9da67",
+          "sha256": "2d3f6d61b1b52c343460a3ea105d5caa35821b29b7d9fd497e2f6fb2c8131a7b",
           "evidence": {
             "kind": "literal",
             "value": "/api/ticket-types"
           }
         },
         "x-authorization": "Live session plus current role ceiling, explicit permissions and record/context ACL. The handler's permission vocabulary is informational, not a list that all callers must satisfy simultaneously.",
-        "x-handler-permission-vocabulary": [],
+        "x-handler-permission-vocabulary": [
+          "services.write"
+        ],
         "x-response-schema-status": "open: handler response has no centrally registered runtime schema",
         "x-request-schema-status": "no centrally registered JSON body DTO; bodyless route",
         "x-api-entry": "v1",
@@ -21936,14 +21942,16 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/ticket-catalog.js",
-          "sha256": "d46a23a349ee8c071137d19136a99735a21dba1c4cc36d7297762b9b31b9da67",
+          "sha256": "2d3f6d61b1b52c343460a3ea105d5caa35821b29b7d9fd497e2f6fb2c8131a7b",
           "evidence": {
             "kind": "literal",
             "value": "/api/ticket-types"
           }
         },
         "x-authorization": "Live session plus current role ceiling, explicit permissions and record/context ACL. The handler's permission vocabulary is informational, not a list that all callers must satisfy simultaneously.",
-        "x-handler-permission-vocabulary": [],
+        "x-handler-permission-vocabulary": [
+          "services.write"
+        ],
         "x-response-schema-status": "open: handler response has no centrally registered runtime schema",
         "requestBody": {
           "required": true,
@@ -46542,15 +46550,17 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/ticket-catalog.js",
-          "sha256": "d46a23a349ee8c071137d19136a99735a21dba1c4cc36d7297762b9b31b9da67",
+          "sha256": "2d3f6d61b1b52c343460a3ea105d5caa35821b29b7d9fd497e2f6fb2c8131a7b",
           "evidence": {
             "kind": "regex",
             "value": "^\\/api\\/ticket-types(?:\\/([a-zA-Z0-9-]+))?$",
-            "line": 26
+            "line": 29
           }
         },
         "x-authorization": "Live session plus current role ceiling, explicit permissions and record/context ACL. The handler's permission vocabulary is informational, not a list that all callers must satisfy simultaneously.",
-        "x-handler-permission-vocabulary": [],
+        "x-handler-permission-vocabulary": [
+          "services.write"
+        ],
         "x-response-schema-status": "open: handler response has no centrally registered runtime schema",
         "requestBody": {
           "required": true,
@@ -46652,15 +46662,17 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/ticket-catalog.js",
-          "sha256": "d46a23a349ee8c071137d19136a99735a21dba1c4cc36d7297762b9b31b9da67",
+          "sha256": "2d3f6d61b1b52c343460a3ea105d5caa35821b29b7d9fd497e2f6fb2c8131a7b",
           "evidence": {
             "kind": "regex",
             "value": "^\\/api\\/ticket-types(?:\\/([a-zA-Z0-9-]+))?$",
-            "line": 26
+            "line": 29
           }
         },
         "x-authorization": "Live session plus current role ceiling, explicit permissions and record/context ACL. The handler's permission vocabulary is informational, not a list that all callers must satisfy simultaneously.",
-        "x-handler-permission-vocabulary": [],
+        "x-handler-permission-vocabulary": [
+          "services.write"
+        ],
         "x-response-schema-status": "open: handler response has no centrally registered runtime schema",
         "requestBody": {
           "required": true,
@@ -67256,7 +67268,7 @@
       {
         "method": "GET",
         "path": "/api/ticket-types",
-        "line": 8,
+        "line": 9,
         "file": "apps/api/src/routes/ticket-catalog.js"
       },
       {
@@ -67463,7 +67475,7 @@
       },
       {
         "file": "apps/api/src/routes/ticket-catalog.js",
-        "sha256": "d46a23a349ee8c071137d19136a99735a21dba1c4cc36d7297762b9b31b9da67"
+        "sha256": "2d3f6d61b1b52c343460a3ea105d5caa35821b29b7d9fd497e2f6fb2c8131a7b"
       },
       {
         "file": "apps/api/src/routes/ticket-oversight.js",

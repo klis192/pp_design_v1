@@ -239,7 +239,7 @@ export function MaintenanceProgress() {
             {
               key: "status",
               label: "Статус",
-              render: (i) => getTicketStatusLabel(i.status, locale),
+              render: (i) => <span className={`status-pill status-pill--${i.status}`}>{getTicketStatusLabel(i.status, locale)}</span>,
             },
             {
               key: "plan",

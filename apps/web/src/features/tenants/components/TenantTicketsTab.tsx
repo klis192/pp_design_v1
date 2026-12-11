@@ -42,11 +42,7 @@ export function TenantTicketsTab() {
                   }
                 </td>
                 <td>
-                  {
-                    t.ticketStatuses[
-                      ticket.status as keyof typeof t.ticketStatuses
-                    ]
-                  }
+                  <span className={`status-pill status-pill--${ticket.status}`}>{t.ticketStatuses[ticket.status as keyof typeof t.ticketStatuses] ?? ticket.status}</span>
                 </td>
                 <td>{formatDate(ticket.updatedAt, locale)}</td>
               </tr>

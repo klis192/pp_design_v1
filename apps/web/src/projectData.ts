@@ -159,7 +159,7 @@ export const copy = {
     roles: {
       admin: "Администратор",
       manager: "Менеджер",
-      worker: "Рабочий",
+      worker: "Исполнитель",
       tenant: "Арендатор",
     },
     unitStatuses: {

@@ -417,6 +417,7 @@ function ManagerTicketList({ userId }: { userId: string }) {
             ].map((column) => (
               <section
                 className="kanban-column"
+                data-status={column.id}
                 key={column.id}
                 onDragOver={(event) => event.preventDefault()}
                 onDrop={(event) => {
@@ -527,11 +528,7 @@ function ManagerTicketList({ userId }: { userId: string }) {
                         }
                       </td>
                       <td>
-                        {
-                          t.ticketStatuses[
-                            ticket.status as keyof typeof t.ticketStatuses
-                          ]
-                        }
+                        <span className={`status-pill status-pill--${ticket.status}`}>{t.ticketStatuses[ticket.status as keyof typeof t.ticketStatuses] ?? ticket.status}</span>
                       </td>
                       <td>
                         <span

@@ -7294,7 +7294,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/csrf"
@@ -7394,7 +7394,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/csrf"
@@ -7492,7 +7492,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/me"
@@ -7587,7 +7587,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/me"
@@ -7670,7 +7670,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/session-users"
@@ -7751,7 +7751,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/session-users"
@@ -7847,7 +7847,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/sessions"
@@ -7941,7 +7941,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/sessions"
@@ -15778,7 +15778,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/integrations/bot-links"
@@ -15861,7 +15861,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/integrations/bot-links"
@@ -27899,7 +27899,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/2fa/confirm"
@@ -27999,7 +27999,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/2fa/confirm"
@@ -28101,7 +28101,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/2fa/disable"
@@ -28201,7 +28201,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/2fa/disable"
@@ -28303,7 +28303,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/2fa/setup"
@@ -28403,7 +28403,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/2fa/setup"
@@ -28510,7 +28510,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/logout"
@@ -28616,7 +28616,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/logout"
@@ -28715,7 +28715,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/password-reset/confirm"
@@ -28811,7 +28811,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/password-reset/confirm"
@@ -28909,7 +28909,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/password-reset/request"
@@ -29005,7 +29005,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/password-reset/request"
@@ -29118,7 +29118,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/refresh"
@@ -29230,7 +29230,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/refresh"
@@ -29342,7 +29342,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "regex",
             "value": "^\\/api\\/auth\\/sessions\\/([a-zA-Z0-9-]+)\\/(revoke|block-device|unblock-device)$",
@@ -29452,7 +29452,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "regex",
             "value": "^\\/api\\/auth\\/sessions\\/([a-zA-Z0-9-]+)\\/(revoke|block-device|unblock-device)$",
@@ -29564,7 +29564,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "regex",
             "value": "^\\/api\\/auth\\/sessions\\/([a-zA-Z0-9-]+)\\/(revoke|block-device|unblock-device)$",
@@ -29674,7 +29674,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "regex",
             "value": "^\\/api\\/auth\\/sessions\\/([a-zA-Z0-9-]+)\\/(revoke|block-device|unblock-device)$",
@@ -29786,7 +29786,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "regex",
             "value": "^\\/api\\/auth\\/sessions\\/([a-zA-Z0-9-]+)\\/(revoke|block-device|unblock-device)$",
@@ -29896,7 +29896,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "regex",
             "value": "^\\/api\\/auth\\/sessions\\/([a-zA-Z0-9-]+)\\/(revoke|block-device|unblock-device)$",
@@ -29999,7 +29999,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/sessions/revoke-all"
@@ -30099,7 +30099,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/sessions/revoke-all"
@@ -30206,7 +30206,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/staff/enroll-2fa"
@@ -30311,7 +30311,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/staff/enroll-2fa"
@@ -30424,7 +30424,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/staff/login"
@@ -30535,7 +30535,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/staff/login"
@@ -30642,7 +30642,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/staff/verify-2fa"
@@ -30747,7 +30747,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/staff/verify-2fa"
@@ -30857,7 +30857,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/tenant/password-login"
@@ -30965,7 +30965,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/tenant/password-login"
@@ -31063,7 +31063,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/tenant/request-otp"
@@ -31159,7 +31159,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/tenant/request-otp"
@@ -31266,7 +31266,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/tenant/verify-otp"
@@ -31371,7 +31371,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/tenant/verify-otp"
@@ -31478,7 +31478,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/tenant/verify-password-2fa"
@@ -31583,7 +31583,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/auth/tenant/verify-password-2fa"
@@ -38751,7 +38751,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/integrations/link-code"
@@ -38851,7 +38851,7 @@
         },
         "x-handler": {
           "file": "apps/api/src/routes/authentication.js",
-          "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c",
+          "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b",
           "evidence": {
             "kind": "literal",
             "value": "/api/integrations/link-code"
@@ -67347,7 +67347,7 @@
       },
       {
         "file": "apps/api/src/routes/authentication.js",
-        "sha256": "644120e20e4957aa11b78cbd80f218e3f9c2c33487842fbc48ef4395d5c9155c"
+        "sha256": "9d67b81fc6a62aa2e6f100afb901c9e7ff2fc78790140e5ee42b4ca64a112a5b"
       },
       {
         "file": "apps/api/src/routes/background-jobs.js",

@@ -151,8 +151,8 @@
   border-color: var(--success-line);
 }
 .unit-map-cell--vacant {
-  background: #f1f6fc;
-  border-color: var(--info-line);
+  background: var(--surface);
+  border: 1px dashed var(--neutral-400);
 }
 .unit-map-cell--maintenance {
   background: #fff4da;

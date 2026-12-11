@@ -122,6 +122,35 @@ export function TicketRecord({
   const storageKey = `wirehouse.ticket.view.v2:${session.user.id}:${ticket.id}`;
   const [view, setView] = useState<View>(() => readView(storageKey));
   const recordFrame = useRef<HTMLElement>(null);
+  // On a phone the header stays on top while the work scrolls; once the
+  // user scrolls it folds to the number, status and a one-line title.
+  const [headerFolded, setHeaderFolded] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 760px)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      // Fold only when the page stays scrollable after folding, so it
+      // cannot bounce between the two states at the end of a short card.
+      const room =
+        document.documentElement.scrollHeight - window.innerHeight > 320;
+      setHeaderFolded((folded) =>
+        !query.matches ? false : folded ? y > 4 : y > 48 && room,
+      );
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    query.addEventListener("change", update);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      query.removeEventListener("change", update);
+    };
+  }, [ticket.id]);
   const messageBody = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
   const followMessages = useRef(true);
@@ -286,7 +315,10 @@ export function TicketRecord({
       ref={recordFrame}
       data-record-view={view}
     >
-      <header className="workspace-record-header ticket-record-header">
+      <header
+        className="workspace-record-header ticket-record-header"
+        data-folded={headerFolded && view !== "discussion" ? "" : undefined}
+      >
         <div className="ticket-record-heading">
           <IconButton
             label={managerUi.back}
@@ -323,6 +355,7 @@ export function TicketRecord({
           label="Разделы заявки"
           items={items}
           mobilePrimary={["work", "files", "discussion"]}
+          mobileScroll
           value={view}
           onChange={(id) => {
             setView(id as View);

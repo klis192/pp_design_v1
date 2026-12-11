@@ -47,7 +47,7 @@ const actions: Record<string, string> = {
   start: "Работа начата",
   pause: "Работа приостановлена",
   resume: "Работа продолжена",
-  submit: "Результат передан на приемку",
+  submit: "Результат передан на приёмку",
   accept: "Результат принят",
   return: "Возвращено в работу",
   close: "Заявка закрыта",
@@ -468,10 +468,11 @@ export function TicketWorkflowView({
                       aria-describedby={checklistLeft > 0 ? `${ticketId}-checklist-left` : undefined}
                       onClick={() => execute("submit")}
                     >
-                      Передать на приемку
+                      Передать на приёмку
                     </Button>
+                    {/* Kept apart from the main action; asks for a reason first. */}
                     <Button
-                      aria-label="Приостановить"
+                      className="ticket-pause-action"
                       onClick={() => setReasonAction("pause")}
                     >
                       Пауза

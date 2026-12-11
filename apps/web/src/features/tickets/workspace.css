@@ -702,3 +702,26 @@
 .work-proof-pending > :only-child {
   grid-column: 1 / -1;
 }
+
+/* Phone: while the work scrolls the header keeps only who/what and the tabs. */
+@media (max-width: 760px) {
+  /* The deadline stays: it is what the worker checks while working. */
+  .ticket-record-header[data-folded] .ticket-path__line,
+  .ticket-record-header[data-folded] .ticket-record-location {
+    display: none;
+  }
+  .ticket-record-header[data-folded] > .ticket-path {
+    margin-bottom: 4px;
+  }
+  .ticket-record-header[data-folded] .ticket-record-title h2 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ticket-record-header[data-folded] .ticket-record-heading {
+    padding-bottom: 4px;
+  }
+}
+.ticket-record .ticket-execute-actions > .ticket-pause-action {
+  margin-inline-start: 16px;
+}

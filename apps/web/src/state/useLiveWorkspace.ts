@@ -209,6 +209,6 @@ export function useLiveWorkspace(m: WorkspaceModel) {
     m.setChatBusy(chat.loading && !chat.hasData);
   }, [chat.loading, chat.hasData, m.setChatBusy]);
   useEffect(() => {
-    m.setChatMessages(chatMessagesForTickets(chatTargets, chat.data?.items ?? [], m.isTenant));
-  }, [chatTargets, chat.data, m.isTenant, m.setChatMessages]);
+    m.setChatMessages(chatMessagesForTickets(chatTargets, chat.data?.items ?? [], m.isTenant, m.session?.user.id));
+  }, [chatTargets, chat.data, m.isTenant, m.session?.user.id, m.setChatMessages]);
 }

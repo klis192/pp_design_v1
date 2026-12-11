@@ -121,7 +121,20 @@ export function WorkspaceRouter() {
     () => void refreshWorkspace(),
   );
   if (bootstrapping) {
-    return <main className="loading-shell">{t.loading}</main>;
+    // The outline of the workspace instead of a blank page with a line of text.
+    return (
+      <main className="loading-shell" aria-busy="true">
+        <span className="ui-sr-only" role="status">{t.loading}</span>
+        <div className="loading-shell__frame" aria-hidden="true">
+          <i className="ui-skeleton loading-shell__nav" />
+          <div className="loading-shell__page">
+            <i className="ui-skeleton loading-shell__title" />
+            <i className="ui-skeleton" /><i className="ui-skeleton" /><i className="ui-skeleton" />
+            <i className="ui-skeleton loading-shell__short" />
+          </div>
+        </div>
+      </main>
+    );
   }
   if (!session || !overview) return <LoginPage />;
   if (!isRoleAllowedInApp(session.user.role))

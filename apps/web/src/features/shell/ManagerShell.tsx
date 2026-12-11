@@ -15,6 +15,7 @@ import { RoleAvatar } from "../../ui/RoleAvatar";
 import { OfflineBanner } from "./OfflineBanner";
 import { canAccessManagerScreen, canUseImport } from "../../shared/manager-screen-access";
 import "./manager-mobile-composition.css";
+import { useOpenIncidents } from "../administration/useOpenIncidents";
 export function ManagerShell({
   accountCloseRequest = 0,
 }: {
@@ -72,8 +73,10 @@ export function ManagerShell({
     "notifications",
     "staff",
     "import",
+    "system",
     "profile",
   ].includes(managerScreen);
+  const openIncidents = useOpenIncidents(session.token, session.user.role === "admin");
   const navItem = (
     screen:
       | (typeof managerMainNav)[number]
@@ -89,7 +92,9 @@ export function ManagerShell({
                 (total, thread) => total + thread.unreadCount,
                 0,
               )
-            : 0;
+            : screen === "system"
+              ? openIncidents
+              : 0;
     return (
       <Button
         variant="plain"

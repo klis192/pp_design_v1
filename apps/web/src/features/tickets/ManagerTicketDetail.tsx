@@ -475,6 +475,7 @@ export function TicketRecord({
             discussionComments.map((comment) => (
               <article
                 className={`comment-card mvp-chat-message conversation-message${comment.authorId === session.user.id ? " mvp-chat-message--outgoing conversation-message--outgoing" : ""}`}
+                data-audience={isTenant ? undefined : comment.audience}
                 key={comment.id}
                 id={`ticket-comment-${comment.id}`}
                 tabIndex={-1}

@@ -118,6 +118,7 @@ export const managerCopy = {
       objectLaunch: "Запуск объекта",
       staff: "Пользователи",
       import: "Импорт / экспорт",
+      system: "Состояние системы",
       profile: "Профиль",
     },
     titles: {
@@ -137,11 +138,12 @@ export const managerCopy = {
       tickets: "Заявки",
       ticketDetail: "Карточка заявки",
       ticketCreate: "Новая заявка",
-      chat: "Чат с арендаторами",
+      chat: "Сообщения по заявкам",
       notifications: "Уведомления",
       staff: "Пользователи",
       staffAdd: "Новый сотрудник",
       import: "Импорт / экспорт",
+      system: "Состояние системы",
       profile: "Профиль",
     },
     subtitles: {
@@ -221,6 +223,7 @@ export const managerCopy = {
       objectLaunch: "Object launch",
       staff: "Users",
       import: "Import / export",
+      system: "System status",
       profile: "Profile",
     },
     titles: {
@@ -245,6 +248,7 @@ export const managerCopy = {
       staff: "Users",
       staffAdd: "New staff member",
       import: "Import / export",
+      system: "System status",
       profile: "Profile",
     },
     subtitles: {

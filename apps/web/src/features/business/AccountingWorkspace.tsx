@@ -327,13 +327,21 @@ export function AccountingWorkspace({
             },
             {
               key: "balance",
-              label: "Остаток",
+              label: user.role === "tenant" ? "К оплате" : "Остаток",
               align: "end",
               render: (a) => {
                 const statement = latestStatements.get(a.id);
+                // closing = opening + charged − paid: above zero is a debt,
+                // below zero an overpayment. Say which, not just the number.
                 return statement ? (
                   <div className="account-context-label">
-                    <strong>{formatBillingMoney(statement.closing, locale)}</strong>
+                    <strong>
+                      {statement.closing > 0.005
+                        ? formatBillingMoney(statement.closing, locale)
+                        : statement.closing < -0.005
+                          ? `Переплата ${formatBillingMoney(-statement.closing, locale)}`
+                          : "Долга нет"}
+                    </strong>
                     <small>{statementMonth(statement.period)}</small>
                   </div>
                 ) : "Выписки пока нет";
@@ -424,7 +432,8 @@ export function AccountingWorkspace({
               key: "active",
               label: "Состояние",
               render: (source) => (
-                <Badge tone={source.active ? "success" : "neutral"}>
+                // "Включён" is a setting, not health: green is kept for a live exchange.
+                <Badge tone="neutral">
                   {source.active ? "Включён" : "Отключён"}
                 </Badge>
               ),
@@ -432,30 +441,35 @@ export function AccountingWorkspace({
             {
               key: "connection",
               label: "Обмен с 1С",
-              render: (source) => (
-                <>
-                  <Badge
-                    tone={
-                      source.lastError
-                        ? "danger"
-                        : source.lastSuccessfulAt
-                          ? "success"
-                          : "neutral"
-                    }
-                  >
-                    {source.lastError
-                      ? "Ошибка обмена"
-                      : source.lastSuccessfulAt
-                        ? "Обмен выполнен"
-                        : "Нет подтверждения"}
-                  </Badge>
-                  {source.lastSeenAt && (
-                    <small>
-                      {new Date(source.lastSeenAt).toLocaleString("ru-RU")}
-                    </small>
-                  )}
-                </>
-              ),
+              render: (source) => {
+                // 1С calls in about once a minute while its schedule runs.
+                // Silence for longer than 15 minutes means no live exchange,
+                // whatever the last successful result was.
+                const silent =
+                  source.active &&
+                  (!source.lastSeenAt ||
+                    Date.now() - Date.parse(source.lastSeenAt) > 15 * 60_000);
+                const [tone, text] = source.lastError
+                  ? (["danger", "Ошибка обмена"] as const)
+                  : silent
+                    ? (["warning", source.lastSeenAt
+                        ? `Нет связи с ${new Date(source.lastSeenAt).toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" })}`
+                        : "1С ещё не подключалась"] as const)
+                    : source.lastSuccessfulAt
+                      ? (["success", "Обмен выполнен"] as const)
+                      : (["neutral", "Нет подтверждения"] as const);
+                return (
+                  <>
+                    <Badge tone={tone}>{text}</Badge>
+                    {source.lastSeenAt && (
+                      <small>
+                        {silent ? "Последний сеанс " : ""}
+                        {new Date(source.lastSeenAt).toLocaleString("ru-RU")}
+                      </small>
+                    )}
+                  </>
+                );
+              },
             },
             {
               key: "actions",

@@ -588,3 +588,65 @@ label.secondary-button {
   overflow-wrap: anywhere;
   user-select: all;
 }
+
+/* Loading outlines: grey bars shaped like the content that is coming. */
+.ui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ui-skeleton-block {
+  display: grid;
+  gap: 10px;
+  padding-block: 12px;
+}
+.ui-skeleton {
+  display: block;
+  height: 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--neutral-100) 25%, var(--neutral-150) 50%, var(--neutral-100) 75%) 0 0 / 200% 100%;
+  animation: ui-skeleton 1.4s ease-in-out infinite;
+}
+.ui-skeleton--short {
+  width: 55%;
+}
+@keyframes ui-skeleton {
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton { animation: none; }
+}
+.loading-shell {
+  place-items: stretch;
+}
+.loading-shell__frame {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 28px;
+  min-height: 100vh;
+  padding: 24px;
+}
+.loading-shell__nav {
+  height: auto;
+}
+.loading-shell__page {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  max-width: 960px;
+}
+.loading-shell__title {
+  width: 220px;
+  height: 32px;
+  margin-bottom: 12px;
+}
+.loading-shell__short {
+  width: 55%;
+}
+@media (max-width: 760px) {
+  .loading-shell__frame { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .loading-shell__nav { display: none; }
+}

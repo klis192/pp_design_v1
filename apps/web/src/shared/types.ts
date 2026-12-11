@@ -26,6 +26,7 @@ export type ManagerScreen =
   | "staff"
   | "staff-add"
   | "import"
+  | "system"
   | "profile";
 
 export type TenantDetailTab =

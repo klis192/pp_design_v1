@@ -559,3 +559,19 @@
     transition: none;
   }
 }
+
+/* Admin: open system signals, with a way to the system status page. */
+.dashboard-system-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid var(--warning-line);
+  border-radius: var(--radius-md);
+  background: var(--warning-soft);
+  color: var(--warning-ink);
+  font-weight: 600;
+}

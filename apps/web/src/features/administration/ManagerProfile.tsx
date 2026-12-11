@@ -12,7 +12,6 @@ import { useState } from "react";
 import { countLabel, formatPhone } from "../../shared/format";
 import { roleNames } from "../operations/shared";
 import { SessionManager } from "../auth/SessionManager";
-import { OperationalMonitoring } from "./OperationalMonitoring";
 export function ManagerProfile() {
   const [setupPassword, setSetupPassword] = useState("");
   const {
@@ -32,9 +31,7 @@ export function ManagerProfile() {
   const [view, setView] = useWorkspaceViewState(
     `wirehouse.profile.view:${session.user.id}`,
     "profile",
-    session.user.role === "admin"
-      ? ["profile", "access", "security", "messengers", "monitoring"] as const
-      : ["profile", "access", "security", "messengers"] as const,
+    ["profile", "access", "security", "messengers"] as const,
   );
   const permissionCount = countLabel(session.user.permissions.length, [
     "действие",
@@ -55,7 +52,7 @@ export function ManagerProfile() {
         value={view}
         onChange={(next) =>
           setView(
-            next === "security" || next === "messengers" || next === "access" || (next === "monitoring" && session.user.role === "admin")
+            next === "security" || next === "messengers" || next === "access"
               ? next
               : "profile",
           )
@@ -65,10 +62,8 @@ export function ManagerProfile() {
           { id: "access", label: "Доступ" },
           { id: "security", label: "Безопасность" },
           { id: "messengers", label: "Мессенджеры" },
-          ...(session.user.role === "admin" ? [{ id: "monitoring", label: "Мониторинг" }] : []),
         ]}
       />
-      {view === "monitoring" && session.user.role === "admin" && <article className="mvp-card" role="tabpanel" id="profile-views-panel-monitoring" aria-labelledby="profile-views-tab-monitoring"><OperationalMonitoring token={session.token} /></article>}
       <article
         className="mvp-card"
         hidden={view !== "messengers"}

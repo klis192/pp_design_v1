@@ -11,6 +11,7 @@ type Name =
   | "staff"
   | "import"
   | "profile"
+  | "system"
   | "billing"
   | "chat"
   | "logout"
@@ -39,6 +40,7 @@ const paths: Record<Name, string> = {
     "M4 21v-2a5 5 0 0 1 10 0v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM16 10h6M19 7v6M17 18h5",
   import: "M4 3h10l4 4v4M4 3v18h8M13 3v5h5M14 16h8m-3-3 3 3-3 3",
   profile: "M4 21v-2a8 8 0 0 1 16 0v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z",
+  system: "M3 12h4l3-7 4 14 3-7h4",
   logout: "M10 4H4v16h6M10 12h11m-4-4 4 4-4 4",
   menu: "M4 6h16M4 12h16M4 18h16",
   readings: "M3 18a9 9 0 0 1 18 0M12 18l4-5M6.5 13h.01M12 9.5h.01M17.5 13h.01M8 21h8",

@@ -1,3 +1,4 @@
+import { useOpenIncidents } from "../administration/useOpenIncidents";
 import { usePrivateFilters } from "../../platform/private-filters";
 import { calendarDate } from "../../shared/calendar";
 import { useState, type CSSProperties } from "react";
@@ -68,6 +69,7 @@ export function ManagerDashboard() {
     setManagerScreen,
     openTicketDetail,
   } = useWorkspace();
+  const openIncidents = useOpenIncidents(session.token, session.user.role === "admin");
   const storageKey = `wirehouse.dashboard.filters.v1:${session.user.id}`;
   const [filters, setFilters] = usePrivateFilters(storageKey, "sessionStorage", decodeFilters);
   const changeFilters = (patch: Partial<DashboardFilters>) => setFilters({ ...filters, ...patch });
@@ -222,6 +224,15 @@ export function ManagerDashboard() {
           </WorkspaceHeaderActions>
         </WorkspaceHeaderActionHost.Provider>
       </div>
+
+      {openIncidents > 0 && (
+        <div className="dashboard-system-alert" role="status">
+          <span>Сигналов системы, требующих внимания: {openIncidents}</span>
+          <Button variant="secondary" onClick={() => setManagerScreen("system")}>
+            Открыть
+          </Button>
+        </div>
+      )}
 
       <div className="dashboard-status-toolbar">
         <div

@@ -162,8 +162,7 @@ export function TenantChat() {
                     {ticket.number} · {ticket.unitNumber ?? "—"} ·{" "}
                     {ticket.propertyName ?? "—"}
                   </p>
-                </div>
-                <div className="list-aside">
+                  {/* Own line: next to the title it was cut to "Ожидает арендато…". */}
                   <TicketStatus ticket={ticket} locale={locale} />
                 </div>
               </Button>
@@ -223,7 +222,7 @@ export function TenantChat() {
             }
 
             if (visibleMessages.length === 0) {
-              return <div className="empty-state">{managerUi.emptyChat}</div>;
+              return <div className="empty-state">По этой заявке пока нет сообщений.</div>;
             }
 
             return visibleMessages.map((message) => (

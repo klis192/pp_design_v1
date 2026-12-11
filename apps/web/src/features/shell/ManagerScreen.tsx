@@ -1,3 +1,4 @@
+import { SystemStatus } from "../administration/SystemStatus";
 import { lazy, useEffect } from "react";
 import { canAccessManagerScreen } from "../../shared/manager-screen-access";
 import { Agenda } from "../../Agenda";
@@ -246,6 +247,7 @@ export function ManagerScreen() {
   }
 
   if (managerScreen === "profile") return <ManagerProfile />;
+  if (managerScreen === "system") return <SystemStatus />;
 
   // An unknown or outdated link used to open the profile without a word.
   return (

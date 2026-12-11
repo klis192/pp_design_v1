@@ -40,6 +40,7 @@ export function Service() {
     setTicketFilter,
     ticketFilter,
     filteredTickets,
+    openTicketCount,
     selectedTicketId,
     setSelectedTicketId,
     tickets,
@@ -90,7 +91,8 @@ export function Service() {
     {
       id: "list",
       label: isWorker ? "Задания" : "Мои заявки",
-      count: filteredTickets.length,
+      // Same rule as the menu badge: open tickets this role can see.
+      count: openTicketCount,
     },
     ...(canCreate ? [{ id: "create", label: "Создать заявку" }] : []),
     ...(canReadings ? [{ id: "readings", label: "Показания" }] : []),

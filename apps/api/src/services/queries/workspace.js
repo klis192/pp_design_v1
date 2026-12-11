@@ -217,7 +217,8 @@ export function createWorkspaceQueries(deps) {
         name: "Отчёт по заявкам",
         format: "XLSX",
         cadence: "По запросу",
-        scope: countRu(scopedTickets.length, ["заявка", "заявки", "заявок"]),
+        // All tickets, closed included: say so, the menu counts only open ones.
+        scope: `${countRu(scopedTickets.length, ["заявка", "заявки", "заявок"])}, включая закрытые`,
         status: "ready",
         updatedAt: latestTicketUpdate,
       },

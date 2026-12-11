@@ -1,3 +1,4 @@
+import { FinanceAccessNotice } from "../leases/FinanceAccessNotice";
 import { ActionIcon } from "../business/ActionIcon";
 import { IconButton, PageAction } from "../../ui";
 import { useWorkspace } from "../../app/WorkspaceContext";
@@ -112,6 +113,7 @@ export function ManagerTenants() {
           </Select>
         </label>
       </FilterBar>
+      <FinanceAccessNotice propertyId={selectedPropertyId} />
       <IndexedSearchNotice search={tenantIndexedSearch}/>
 
       <article className="mvp-card">

@@ -1,3 +1,4 @@
+import { FinanceAccessNotice } from "../leases/FinanceAccessNotice";
 import { localDay } from "../../shared/calendar";
 import { useEffect, useId, useState } from "react";
 import { hasPermission } from "../../../../../packages/contracts/src/permissions";
@@ -211,6 +212,7 @@ export function ManagerBilling() {
           </IconButton>
         </WorkspaceHeaderActions>
       </div>
+      <FinanceAccessNotice />
       <WorkspaceTabs
         idPrefix="billing-views"
         label="Разделы платежей"

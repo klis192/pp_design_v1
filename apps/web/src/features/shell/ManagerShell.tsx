@@ -109,7 +109,11 @@ export function ManagerShell({
       >
         <NavigationIcon name={screen} />
         <span className="mvp-nav-button__label">{screenLabel(screen)}</span>
-        {count > 0 && <small>{count}</small>}
+        {count > 0 && (
+          <small title={screen === "tickets" ? `Открытых заявок: ${count}` : undefined}>
+            {count}
+          </small>
+        )}
       </Button>
     );
   };

@@ -510,6 +510,8 @@ export type TenantDetail = {
 
 export type Overview = {
   canImport?: boolean;
+  /** Properties where this user may see leases, tenants and payments. */
+  financePropertyIds?: string[];
   totals: {
     property_count: number;
     total_rentable_area: number;

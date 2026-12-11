@@ -1,3 +1,4 @@
+import { financeHiddenProperties, financeHiddenText } from "../leases/FinanceAccessNotice";
 import { useOpenIncidents } from "../administration/useOpenIncidents";
 import { usePrivateFilters } from "../../platform/private-filters";
 import { calendarDate } from "../../shared/calendar";
@@ -69,6 +70,7 @@ export function ManagerDashboard() {
     setManagerScreen,
     openTicketDetail,
   } = useWorkspace();
+  const financeHidden = financeHiddenProperties(overview, session.user.role);
   const openIncidents = useOpenIncidents(session.token, session.user.role === "admin");
   const storageKey = `wirehouse.dashboard.filters.v1:${session.user.id}`;
   const [filters, setFilters] = usePrivateFilters(storageKey, "sessionStorage", decodeFilters);
@@ -519,9 +521,14 @@ export function ManagerDashboard() {
                   </li>
                 ))}
               </ul>
-            ) : (
+            ) : financeHidden.length ? null : (
               <p className="dash-side__empty">
                 В ближайшие 90 дней договоры не заканчиваются.
+              </p>
+            )}
+            {financeHidden.length > 0 && (
+              <p className="dash-side__empty">
+                {financeHiddenText(financeHidden)}
               </p>
             )}
           </section>

@@ -64640,6 +64640,12 @@
           "canImport": {
             "type": "boolean"
           },
+          "financePropertyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "totals": {
             "type": "object",
             "properties": {
@@ -67593,7 +67599,7 @@
       },
       {
         "file": "packages/contracts/src/read-models.ts",
-        "sha256": "18858c4b5ff9c87bea4f09c84fef49b78df7dfd03c523673020cd31ba020f69c"
+        "sha256": "723417432bdd1a710feb65ab53e6f40230337ca3c7c76f01bcc65bec94640470"
       },
       {
         "file": "packages/contracts/src/realtime-schema.ts",

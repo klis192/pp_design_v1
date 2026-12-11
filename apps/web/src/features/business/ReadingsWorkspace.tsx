@@ -81,7 +81,7 @@ function anomalyDetail(current: ReadingRow, rows: ReadingRow[], unit: string) {
   const change = Math.round(((now - before) / before) * 100);
   return `Расход ${amount(now)}${suffix} — на ${Math.abs(change)} % ${change < 0 ? "меньше" : "больше"}, чем в прошлый раз (${amount(before)}${suffix}).`;
 }
-const SUBMITTED_NOTICE = "Показание отправлено инженеру на проверку";
+const SUBMITTED_NOTICE = "Показание отправлено на проверку";
 const reviewLabels = { pending: "На проверке", accepted: "Принято", rejected: "Отклонено" } as const;
 const readingEventTime = (value: string) => new Date(value).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 type Meter = {
@@ -1019,7 +1019,7 @@ export function ReadingsWorkspace({
               Отклонение расхода.{" "}
               {anomalyDetail(current, data.submissions, ((m) => (m?.resource ? readingUnits[m.resource] : ""))(data.meters.find((m) => m.id === current.meterId)))}{" "}
               {current.status === "pending"
-                ? "Решение требует обоснования инженера."
+                ? "Решение требует обоснования проверяющего."
                 : current.status === "accepted"
                   ? "Показание принято."
                   : "Показание отклонено."}
@@ -1212,10 +1212,10 @@ export function ReadingsWorkspace({
                 }}
               >
                 <label>
-                  Решение инженера
+                  Решение по показанию
                   <Select
                     name="accepted"
-                    aria-label="Решение инженера"
+                    aria-label="Решение по показанию"
                     required
                     value={reviewAccepted === null ? "" : String(reviewAccepted)}
                     onChange={(e) =>
@@ -1450,7 +1450,7 @@ export function ReadingsWorkspace({
                       : "Показание за этот месяц уже принято"}
                   </strong>
                   <p>
-                    {sourceConflict ? "Инженеру нужно сверить последнее подтверждённое значение прибора." : existingSubmission
+                    {sourceConflict ? "Проверяющему нужно сверить последнее подтверждённое значение прибора." : existingSubmission
                       ? `${existingSubmission.previous} → ${existingSubmission.value}. Повторно отправлять его не нужно.`
                       : "Выберите другой прибор или следующий открытый месяц."}
                   </p>
@@ -1474,7 +1474,7 @@ export function ReadingsWorkspace({
                 {meter.integrationStatus === "pending" && (
                   <p className="field-hint">
                     Прибор регистрируется в 1С. Показание можно отправить
-                    сейчас; инженер сможет принять его после подтверждения
+                    сейчас; его примут после подтверждения
                     регистрации.
                   </p>
                 )}

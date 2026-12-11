@@ -45,6 +45,7 @@ function ManagerTicketList({ userId }: { userId: string }) {
     setManagerScreen,
     moveBoardTicket,
     filteredTickets: availableTickets,
+    openTicketCount,
     openTicketDetail,
     busyAction,
     session,
@@ -170,7 +171,7 @@ function ManagerTicketList({ userId }: { userId: string }) {
           setWorkspaceMode(value === "dispatch" ? "dispatch" : value === "control" ? "control" : "tickets")
         }
         items={[
-          { id: "tickets", label: "Заявки", count: availableTickets.length },
+          { id: "tickets", label: "Заявки", count: openTicketCount },
           ...(canConfigure ? [{ id: "dispatch", label: "Типы и службы" }] : []),
           { id: "control", label: "Контроль" },
         ]}
@@ -268,7 +269,8 @@ function ManagerTicketList({ userId }: { userId: string }) {
               value={ticketFilter}
             >
               <option value="all">
-                {locale === "ru" ? "Все" : "All"}
+                {/* The menu and dashboard count open tickets; this one does not. */}
+                {locale === "ru" ? "Все, включая закрытые" : "All, closed included"}
               </option>
               {ticketStatusOptions.map((status) => (
                 <option key={status} value={status}>
@@ -393,7 +395,8 @@ function ManagerTicketList({ userId }: { userId: string }) {
         ) : ticketView === "board" ? (
           <div className="kanban-board">
             {[
-              { id: "new", label: "Новые", statuses: ["new", "accepted"] },
+              { id: "new", label: "Новые", statuses: ["new"] },
+              { id: "accepted", label: "Принятые", statuses: ["accepted"] },
               {
                 id: "in_progress",
                 label: "В работе",

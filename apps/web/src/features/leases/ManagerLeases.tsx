@@ -1,3 +1,4 @@
+import { FinanceAccessNotice } from "./FinanceAccessNotice";
 import { ActionIcon } from "../business/ActionIcon";
 import { IconButton, PageAction } from "../../ui";
 import { useWorkspace } from "../../app/WorkspaceContext";
@@ -75,6 +76,7 @@ export function ManagerLeases() {
           />
         </WorkspaceHeaderActions>
       </div>
+      <FinanceAccessNotice />
       {view !== "handovers" && <FilterBar>
         <label>
           Стадия

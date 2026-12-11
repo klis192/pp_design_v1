@@ -1128,7 +1128,7 @@ try {
     .getByRole("button", { name: "Отправить на проверку", exact: true })
     .click();
   await workerPage
-    .getByText("Показание отправлено инженеру на проверку", { exact: true })
+    .getByText("Показание отправлено на проверку", { exact: true })
     .waitFor();
   assert.ok(
     await workerPage.evaluate(
@@ -1518,7 +1518,7 @@ try {
     .first()
     .click();
   await page
-    .getByRole("combobox", { name: "Решение инженера", exact: true })
+    .getByRole("combobox", { name: "Решение по показанию", exact: true })
     .selectOption("false");
   assert.equal(
     await page
@@ -1528,7 +1528,7 @@ try {
     "Rejecting a normal reading requires a reason before submission",
   );
   await page
-    .getByRole("combobox", { name: "Решение инженера", exact: true })
+    .getByRole("combobox", { name: "Решение по показанию", exact: true })
     .selectOption("true");
   await page
     .getByRole("button", { name: "Сохранить решение", exact: true })

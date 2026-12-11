@@ -104,7 +104,7 @@
     grid-row: 1;
     min-height: 44px;
     padding-inline: 8px;
-    font-size: 13px;
+    font-size: 14px;
     gap: 0;
   }
   .readings-workspace .filter-bar.filter-bar--primary-action .filter-bar-main .readings-submit-trigger > svg {

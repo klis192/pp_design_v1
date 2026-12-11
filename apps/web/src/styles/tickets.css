@@ -41,7 +41,7 @@
 .inline-save-hint {
   align-self: center;
   color: var(--ink-muted);
-  font-size: 0.82rem;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -89,7 +89,7 @@
 .attachment-card small,
 .attachment-hint {
   color: var(--ink-muted);
-  font-size: 0.82rem;
+  font-size: 12px;
 }
 
 .attachment-hint {
@@ -313,7 +313,7 @@
 }
 .empty-state.ticket-not-found > strong {
   color: var(--ink);
-  font-size: 18px;
+  font-size: 20px;
 }
 .empty-state.ticket-not-found > p {
   margin: 0 0 8px;

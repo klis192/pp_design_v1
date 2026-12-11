@@ -114,7 +114,7 @@
   }
   .auth-shell--mvp .auth-connect-link .text-button {
     padding-inline: 0;
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 
@@ -126,7 +126,7 @@
   .personal-shell .mobile-account-button .personal-account__avatar {
     width: 34px;
     height: 34px;
-    font-size: 13px;
+    font-size: 12px;
   }
   .personal-shell .mobile-account-button:not([aria-expanded="true"]) {
     border-color: transparent;

@@ -36,7 +36,7 @@
 }
 .ticket-record-title h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 600;
   line-height: 1.35;
   white-space: normal;
@@ -96,7 +96,7 @@
 }
 .ticket-filter-result {
   color: var(--ui-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .ticket-filter-result strong {
@@ -157,7 +157,7 @@
 }
 .ticket-list-page .kanban-column h3 small {
   color: var(--ui-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
@@ -165,7 +165,7 @@
   margin: 0;
   padding-block: 12px;
   color: var(--ui-muted);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .ticket-list-page .kanban-ticket {
@@ -232,7 +232,7 @@
   min-width: 0;
   max-width: 100%;
   margin-top: 2px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .ticket-record [hidden] {
   display: none !important;
@@ -269,12 +269,12 @@
 .ticket-record h4 small {
   margin-left: 6px;
   color: var(--ui-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 400;
 }
 .ticket-record .ticket-description {
   margin: 0 0 20px;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -291,7 +291,7 @@
 }
 .ticket-context-facts dt {
   color: var(--ui-muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 .ticket-context-facts dd {
   margin: 0;
@@ -315,7 +315,7 @@
   margin-bottom: 12px;
 }
 .ticket-record .ticket-ops-summary strong {
-  font-size: 13px;
+  font-size: 14px;
 }
 .ticket-record .checklist {
   gap: 4px;
@@ -377,7 +377,7 @@
 }
 .ticket-record .comment-meta time {
   color: var(--ui-muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 .ticket-record .ticket-status-history,
 .ticket-record .attachment-block,

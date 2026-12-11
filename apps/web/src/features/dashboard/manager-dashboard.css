@@ -141,11 +141,11 @@
   min-height: 32px;
   margin-right: -8px;
   padding-inline: 8px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .dashboard-workspace .dash-side__empty {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--neutral-700);
 }
 .dashboard-workspace .dash-props,
@@ -223,13 +223,13 @@
   flex: none;
 }
 .dashboard-workspace .dash-leases strong {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .dashboard-workspace .dash-leases__when {
   text-align: right;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -311,13 +311,13 @@
   min-width: 0;
 }
 .dashboard-page.dashboard-workspace .dashboard-ticket-copy strong {
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 20px;
   font-weight: 600;
 }
 .dashboard-page.dashboard-workspace .dashboard-ticket-number {
   color: var(--neutral-600);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 400;
 }
 .dashboard-page.dashboard-workspace .dashboard-ticket-urgent {
@@ -336,7 +336,7 @@
 .dashboard-page.dashboard-workspace .dashboard-ticket-sla {
   justify-self: end;
   white-space: nowrap;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--neutral-700);
   font-variant-numeric: tabular-nums;
 }
@@ -409,7 +409,7 @@
   min-width: 0;
   padding-left: 2px;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--neutral-700);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -505,7 +505,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 13px;
+    font-size: 12px;
   }
   .dashboard-page.dashboard-workspace
     .dashboard-ticket-list

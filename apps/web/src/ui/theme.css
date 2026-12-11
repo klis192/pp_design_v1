@@ -130,14 +130,14 @@ h4 {
 .mvp-page-header h2,
 .workspace-header h1,
 .surface-head h2 {
-  font-size: 26px;
+  font-size: 28px;
   line-height: 32px;
   font-weight: 650;
   letter-spacing: -0.02em;
 }
 .ticket-record-title h2,
 .workspace-record-header h2 {
-  font-size: 24px;
+  font-size: 28px;
   line-height: 30px;
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -240,7 +240,7 @@ a:focus-visible {
 .filter-search > label,
 .filter-bar label > span,
 .auth-form label > span {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--neutral-700);
 }
@@ -284,7 +284,7 @@ a:focus-visible {
   padding: 0;
   border-radius: 0;
   background: transparent !important;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -359,7 +359,7 @@ a:focus-visible {
   padding: 0;
   border-radius: 0;
   background: transparent !important;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -487,7 +487,7 @@ a:focus-visible {
   background: transparent;
 }
 .login-brand strong {
-  font-size: 22px;
+  font-size: 20px;
   line-height: 28px;
   letter-spacing: -0.03em;
 }
@@ -500,7 +500,7 @@ a:focus-visible {
 }
 .login-title p {
   color: var(--ink);
-  font-size: 26px;
+  font-size: 28px;
   line-height: 32px;
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -622,7 +622,7 @@ a:focus-visible {
   .mvp-page-header h2,
   .workspace-header h1,
   .surface-head h2 {
-    font-size: 22px;
+    font-size: 20px;
     line-height: 28px;
   }
   /* Название раздела уже в верхней панели — на странице не повторяем. */

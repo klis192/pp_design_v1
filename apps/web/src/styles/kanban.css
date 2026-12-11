@@ -1,6 +1,6 @@
 .kanban-board {
   display: grid;
-  grid-template-columns: repeat(6, minmax(215px, 1fr));
+  grid-template-columns: repeat(7, minmax(215px, 1fr));
   overflow-x: auto;
   gap: 14px;
   padding-bottom: 14px;
@@ -231,7 +231,7 @@ h3 {
 }
 .mvp-page-header h2,
 .mvp-detail-head h2 {
-  font-size: 26px;
+  font-size: 28px;
   line-height: 1.25;
   letter-spacing: -0.025em;
 }
@@ -351,11 +351,11 @@ label > span,
   letter-spacing: 0;
 }
 .mvp-metric span {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .mvp-metric strong {
-  font-size: 26px;
+  font-size: 28px;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.025em;
 }
@@ -370,7 +370,7 @@ label > span,
 }
 .record-number {
   color: var(--ink-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .empty-state {
@@ -415,7 +415,7 @@ label > span,
   flex: 1;
 }
 .kanban-board {
-  grid-template-columns: repeat(6, minmax(160px, 1fr));
+  grid-template-columns: repeat(7, minmax(150px, 1fr));
   gap: 10px;
   overflow: visible;
 }
@@ -424,13 +424,13 @@ label > span,
   border-radius: var(--radius-md);
 }
 .kanban-column h3 {
-  font-size: 13px;
+  font-size: 14px;
 }
 .kanban-ticket {
   padding: 10px;
 }
 .kanban-ticket .text-button {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink);
 }
 .kanban-ticket .status-pill {
@@ -487,10 +487,10 @@ label > span,
   min-width: 0;
 }
 .finance-value strong {
-  font-size: clamp(15px, 2vw, 24px);
+  font-size: 20px;
 }
 .finance-value span {
-  font-size: 13px;
+  font-size: 12px;
 }
 .banner,
 .notice {
@@ -508,6 +508,11 @@ label > span,
 }
 
 @container workspace (max-width: 1320px) {
+  .kanban-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container workspace (max-width: 1040px) {
   .kanban-board {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

@@ -170,8 +170,12 @@ export function TicketPath({
     >
       <ol className="ticket-path__line">
         {STATIONS.map((station, index) => {
-          const state =
-            index < current || (finished && index === current)
+          // A station behind the current one with no date in the (loaded)
+          // history was skipped, e.g. assigned straight to work: not "done".
+          const skipped = index > 0 && index < current && events.length > 0 && !reachedAt[index];
+          const state = skipped
+            ? "skipped"
+            : index < current || (finished && index === current)
               ? "done"
               : index === current
                 ? "current"
@@ -205,7 +209,7 @@ export function TicketPath({
                 className="ticket-path__time"
                 dateTime={reachedAt[index] ?? undefined}
               >
-                {reachedAt[index] ? when(reachedAt[index]!) : "—"}
+                {reachedAt[index] ? when(reachedAt[index]!) : skipped ? (locale === "ru" ? "пропущен" : "skipped") : "—"}
               </time>
             </li>
           );

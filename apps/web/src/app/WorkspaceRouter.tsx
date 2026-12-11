@@ -1,3 +1,4 @@
+import { personalIdentityCaption } from "../shared/format";
 import { DismissibleMessage } from "../ui";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { hasPermission } from "../../../../packages/contracts/src/permissions";
@@ -155,6 +156,7 @@ export function WorkspaceRouter() {
       </>
     );
   }
+  const identityCaption = personalIdentityCaption(t.roles[session.user.role], session.user.role, overview);
   const sectionIcons = {
     overview: "dashboard",
     portfolio: "objects",
@@ -250,10 +252,7 @@ export function WorkspaceRouter() {
                   <RoleAvatar role={session.user.role} size={32} />
                   <span className="personal-account__identity">
                     <strong>{session.user.fullName}</strong>
-                    <small>
-                      {t.roles[session.user.role]} ·{" "}
-                      {selectedProperty?.name ?? productBrand.name}
-                    </small>
+                    <small>{identityCaption}</small>
                   </span>
                 </>
               }

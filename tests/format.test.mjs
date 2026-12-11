@@ -17,7 +17,7 @@ await build({
     rollupOptions: { output: { entryFileNames: "format.mjs" } },
   },
 });
-const { countLabel, formatDuration, formatPercent, formatPhone } = await import(
+const { countLabel, formatDuration, formatPercent, formatPhone, personalIdentityCaption } = await import(
   pathToFileURL(path.join(dir, "format.mjs"))
 );
 
@@ -49,4 +49,21 @@ test("Deadlines round the same way in lists and cards", () => {
   assert.equal(formatDuration(0.2, "ru"), "1 ч");
   assert.equal(formatDuration(36, "ru"), "2 дн.");
   assert.equal(formatDuration(24 * 90, "ru"), "3 мес.");
+});
+
+test("identity caption shows the tenant's company and properties, not the selected one", () => {
+  const properties = [{ id: "a", name: "Логопарк Северный" }, { id: "b", name: "Речной" }];
+  const units = [{ id: "u1", propertyId: "a" }, { id: "u2", propertyId: "b" }];
+  assert.equal(
+    personalIdentityCaption("Арендатор", "tenant", { properties, units, leases: [{ unitId: "u1" }, { unitId: "u2" }], tenants: [{ name: "ООО Кедровая Логистика" }] }),
+    "ООО Кедровая Логистика · 2 объекта",
+  );
+  assert.equal(
+    personalIdentityCaption("Арендатор", "tenant", { properties, units, leases: [{ unitId: "u1" }], tenants: [{ name: "ООО Кедровая Логистика" }] }),
+    "ООО Кедровая Логистика · Логопарк Северный",
+  );
+  assert.equal(
+    personalIdentityCaption("Исполнитель", "worker", { properties: properties.slice(1), units, leases: [] }),
+    "Исполнитель · Речной",
+  );
 });

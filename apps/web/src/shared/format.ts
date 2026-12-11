@@ -257,3 +257,35 @@ export const reconciliationLabel = (status: string) =>
 
 export const countLabel = (count: number, forms: string[]) =>
   `${count} ${forms[count % 100 >= 11 && count % 100 <= 14 ? 2 : count % 10 === 1 ? 0 : count % 10 >= 2 && count % 10 <= 4 ? 1 : 2]}`;
+
+/**
+ * Caption under the tenant's or worker's name: who they act for and where.
+ * A tenant reads as the company with its properties ("ООО Ромашка · 2
+ * объекта"); the UI's currently selected property is not their binding.
+ */
+export const personalIdentityCaption = (
+  roleLabel: string,
+  role: string,
+  overview: {
+    properties: { id: string; name: string }[];
+    units: { id: string; propertyId: string }[];
+    leases: { unitId: string }[];
+    tenants?: { name: string }[];
+  },
+) => {
+  const unitProperty = new Map(overview.units.map((unit) => [unit.id, unit.propertyId]));
+  const leased = new Set(overview.leases.map((lease) => unitProperty.get(lease.unitId)).filter(Boolean));
+  const properties =
+    role === "tenant" && leased.size
+      ? overview.properties.filter((property) => leased.has(property.id))
+      : overview.properties;
+  const companies = role === "tenant" ? [...new Set((overview.tenants ?? []).map((row) => row.name).filter(Boolean))] : [];
+  const who = companies.length === 1 ? companies[0] : roleLabel;
+  const where =
+    properties.length === 1
+      ? properties[0].name
+      : properties.length > 1
+        ? countLabel(properties.length, ["объект", "объекта", "объектов"])
+        : "";
+  return where ? `${who} · ${where}` : who;
+};

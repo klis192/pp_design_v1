@@ -664,3 +664,21 @@
 .ticket-close-confirm > p {
   margin: 0;
 }
+
+/* Photo being sent: preview and progress in its own block. */
+.work-proof-pending {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.work-proof-pending > img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  opacity: 0.7;
+}
+.work-proof-pending > :only-child {
+  grid-column: 1 / -1;
+}

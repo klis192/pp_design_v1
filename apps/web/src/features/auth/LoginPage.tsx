@@ -13,6 +13,7 @@ import { LoginSitePlan } from "./LoginSitePlan";
 import { getAccessToken, restoreAuthentication } from "../../api/session";
 import { SESSION_RESTORE_DEFERRED } from "../../state/actions/data";
 import { useEffect, useState, type FormEvent } from "react";
+import { useKeepFocusedFieldVisible } from "../../ui/useKeepFocusedFieldVisible";
 import { apiRequest } from "../../api/client";
 import {
   acceptAuthentication,
@@ -62,6 +63,7 @@ export function LoginPage() {
     hydrateSession,
     totpSetup,
   } = useWorkspaceContext();
+  useKeepFocusedFieldVisible();
 
   useEffect(() => {
     setTenantPasswordMode(false);
@@ -146,13 +148,14 @@ export function LoginPage() {
               onChange={(value) =>
                 setAuthMode(value === "tenant" ? "tenant" : "staff")
               }
-              // In the app people choose who they are; the browser keeps the
-              // sign-in method labels its users already know.
+              // People choose who they are; the sign-in method is chosen
+              // inside (phone or password for tenants). Same words on the
+              // site and in the app; the app lists tenants first.
               items={
                 isMobileApp
                   ? [
-                      { id: "tenant", label: "Клиент" },
-                      { id: "staff", label: "Сотрудник" },
+                      { id: "tenant", label: t.auth.tenantTab },
+                      { id: "staff", label: t.auth.staffTab },
                     ]
                   : [
                       { id: "staff", label: t.auth.staffTab },
@@ -194,6 +197,7 @@ export function LoginPage() {
                   <Input
                     name="email"
                     type="email"
+                    inputMode="email"
                     autoComplete="username"
                     required
                     onChange={handleFieldChange(setStaffForm)}
@@ -290,6 +294,9 @@ export function LoginPage() {
                   <span>{t.auth.email}</span>
                   <Input
                     name="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="username"
                     onChange={handleFieldChange(setResetForm)}
                     value={resetForm.email}
                   />
@@ -320,6 +327,7 @@ export function LoginPage() {
                   <span>{t.auth.resetCode}</span>
                   <Input
                     inputMode="numeric"
+                    autoComplete="one-time-code"
                     name="code"
                     onChange={handleFieldChange(setResetForm)}
                     value={resetForm.code}
@@ -329,6 +337,7 @@ export function LoginPage() {
                   <span>{t.auth.newPassword}</span>
                   <Input
                     name="password"
+                    autoComplete="new-password"
                     onChange={handleFieldChange(setResetForm)}
                     type="password"
                     value={resetForm.password}

@@ -1,3 +1,4 @@
+import { TicketStatus } from "./TicketStatus";
 import { useWorkspace } from "../../app/WorkspaceContext";
 import { useState } from "react";
 import { useTicketFilters } from "./useTicketFilters";
@@ -528,7 +529,7 @@ function ManagerTicketList({ userId }: { userId: string }) {
                         }
                       </td>
                       <td>
-                        <span className={`status-pill status-pill--${ticket.status}`}>{t.ticketStatuses[ticket.status as keyof typeof t.ticketStatuses] ?? ticket.status}</span>
+                        <TicketStatus ticket={ticket} locale={locale} />
                       </td>
                       <td>
                         <span

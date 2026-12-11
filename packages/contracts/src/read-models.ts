@@ -128,6 +128,8 @@ export type Ticket = {
   category: string;
   priority: string;
   status: string;
+  /** Workflow state of the work order (awaiting_acceptance, paused, …); null before work is planned. */
+  workState?: string | null;
   sourceChannel: string;
   title: string;
   description: string;

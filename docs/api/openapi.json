@@ -66004,6 +66004,16 @@
           "status": {
             "type": "string"
           },
+          "workState": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "sourceChannel": {
             "type": "string"
           },
@@ -67583,7 +67593,7 @@
       },
       {
         "file": "packages/contracts/src/read-models.ts",
-        "sha256": "7f40a3994eebc05b1a2afe59beedbfaa76909fae5056066dd3a18d8d4b10ace9"
+        "sha256": "18858c4b5ff9c87bea4f09c84fef49b78df7dfd03c523673020cd31ba020f69c"
       },
       {
         "file": "packages/contracts/src/realtime-schema.ts",

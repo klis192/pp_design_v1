@@ -26,16 +26,17 @@ import { FileTransferProgress, useFileTransfer } from "../../ui/FileTransferProg
 import { sessionIdentity } from "../../platform/session-identity";
 import { TicketWorkPayment, workDateTime } from "./TicketWorkPayment";
 const states: Record<string, string> = {
-  registered: "Зарегистрирована",
-  awaiting_approval: "Ожидает согласования стоимости",
-  assigned: "Назначен исполнитель",
+  // Same names as getTicketStatus (lists, ticket path, worker app).
+  registered: "Новая",
+  awaiting_approval: "На согласовании",
+  assigned: "Назначена",
   in_progress: "В работе",
   paused: "Приостановлена",
-  awaiting_acceptance: "Результат ожидает приемки",
-  accepted: "Результат принят",
+  awaiting_acceptance: "На приёмке",
+  accepted: "Выполнена",
   closed: "Закрыта",
-  rejected: "Отклонена",
-  refused: "Исполнитель отказался — требуется переназначение",
+  rejected: "Отменена",
+  refused: "Ожидает переназначения",
 };
 const actions: Record<string, string> = {
   acknowledge:"Получение подтверждено",
@@ -157,8 +158,9 @@ export function useTicketWorkflowModel(ticketId: string) {
         "photo",
         progress,
       ));
-      setRetryPhoto(null);
+      // Keep the preview until the refreshed list shows the stored photo.
       await docs.load();
+      setRetryPhoto(null);
     }, "Фотография прикреплена");
   };
   const worker = resource.data.capabilities.execute,
@@ -179,6 +181,7 @@ export function useTicketWorkflowModel(ticketId: string) {
     terms,
     upload,
     photoTransfer,
+    pendingPhoto: retryPhoto?.scope === uploadScope ? retryPhoto : null,
     retryUpload: () => { if(retryPhoto?.scope===uploadScope)upload(retryPhoto.file,retryPhoto.phase); },
     worker,
     review,
@@ -228,6 +231,7 @@ export function TicketWorkflowView({
     terms,
     upload,
     photoTransfer,
+    pendingPhoto,
     retryUpload,
     worker,
     review,
@@ -550,12 +554,24 @@ export function TicketWorkflowView({
                 canUpload={worker}
                 busy={resource.busy}
                 onUpload={upload}
+                // Progress sits in the block the photo is going to, with a
+                // preview, instead of "no photos yet" until the server answers.
+                pending={
+                  pendingPhoto && (photoTransfer.state || resource.busy)
+                    ? {
+                        phase: pendingPhoto.phase,
+                        file: pendingPhoto.file,
+                        progress: photoTransfer.state
+                          ? <FileTransferProgress state={photoTransfer.state} onRetry={retryUpload} />
+                          : <span className="field-hint">Сохраняем фото…</span>,
+                      }
+                    : null
+                }
                 onDownload={(document) =>
                   void downloadDocument(token, document.id, document.name).catch(error =>
                     resource.setError(error instanceof Error ? error.message : "Не удалось открыть фотографию"))
                 }
               />
-              <FileTransferProgress state={photoTransfer.state} onRetry={retryUpload} />
             </>
           )}
           {shows("conditions") && (

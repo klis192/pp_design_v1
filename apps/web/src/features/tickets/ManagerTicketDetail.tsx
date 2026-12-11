@@ -426,6 +426,7 @@ export function TicketRecord({
             {/* A closed or cancelled ticket is final: no reassignment. */}
             {canEditTicket && canAssignTickets && !["closed", "rejected"].includes(ticket.status) && (
               <TicketRoutingEditor ticket={ticket} workflow={model.resource.data.item}
+                loading={model.resource.loading}
                 options={model.resource.data.routing} onSaved={async () => { await model.resource.load(); await refreshWorkspace(ticket.id); }}/>
             )}
             {/* The tenant already sees the deadlines above; the checklist is the team's. */}

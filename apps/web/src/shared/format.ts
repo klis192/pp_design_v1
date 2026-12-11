@@ -187,6 +187,30 @@ export const getSlaState = (ticket: Ticket | null, locale: Locale) => {
   };
 };
 
+type StatusTicket = { status: string; workState?: string | null; assignedTo?: string | null };
+
+/**
+ * One name and colour for a ticket's state on every screen: lists, cards,
+ * the ticket path and the worker's app. The work-order state refines the
+ * coarse status (a "completed" ticket is "На приёмке" until accepted).
+ * `tone` is a status-pill modifier, see "Status colours" in tokens.css.
+ */
+export const getTicketStatus = (ticket: StatusTicket, locale: Locale) => {
+  const ru = locale === "ru";
+  const { status, workState: work } = ticket;
+  if (work === "awaiting_approval" && ["new", "accepted"].includes(status))
+    return { tone: "waiting_tenant", label: ru ? "На согласовании" : "Awaiting approval" };
+  if (work === "refused")
+    return { tone: "waiting_tenant", label: ru ? "Ожидает переназначения" : "Awaiting reassignment" };
+  if (work === "paused" && status === "in_progress")
+    return { tone: "deferred", label: ru ? "Приостановлена" : "Paused" };
+  if (work === "awaiting_acceptance" && ["completed", "resolved"].includes(status))
+    return { tone: "waiting_tenant", label: ru ? "На приёмке" : "In review" };
+  if (status === "new" && ticket.assignedTo)
+    return { tone: "accepted", label: ru ? "Назначена" : "Assigned" };
+  return { tone: status, label: getTicketStatusLabel(status, locale) };
+};
+
 export const getTicketStatusLabel = (status: string | null, locale: Locale) => {
   const labels = copy[locale].ticketStatuses as Record<string, string>;
   return status ? (labels[status] ?? status) : "—";

@@ -304,11 +304,11 @@ try {
   );
   await loginPage.goto("http://127.0.0.1:5173");
   await loginPage
-    .getByRole("tab", { name: "По телефону", exact: true })
+    .getByRole("tab", { name: "Арендатор", exact: true })
     .click();
   assert.equal(
     await loginPage
-      .getByRole("tab", { name: "По телефону", exact: true })
+      .getByRole("tab", { name: "Арендатор", exact: true })
       .getAttribute("aria-selected"),
     "true",
   );
@@ -2082,7 +2082,7 @@ try {
     .getByRole("button", { name: "Принять результат", exact: true })
     .click();
   await proofPanel
-    .getByRole("heading", { name: "Результат принят", exact: true })
+    .getByRole("heading", { name: "Выполнена", exact: true })
     .waitFor();
   await openWorkspaceTab(tenantPage, "Фото");
   await tenantPage

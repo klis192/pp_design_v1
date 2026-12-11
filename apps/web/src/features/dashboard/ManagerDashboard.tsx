@@ -14,7 +14,7 @@ import {
   daysUntil,
   formatArea,
   getSlaState,
-  getTicketStatusLabel,
+  getTicketStatus,
 } from "../../shared/format";
 import { Button, IconButton, Select, PageAction } from "../../ui";
 import "./manager-dashboard.css";
@@ -405,7 +405,7 @@ export function ManagerDashboard() {
                         className="metro-mini"
                         style={{ "--step": step } as CSSProperties}
                         data-paused={paused || undefined}
-                        title={getTicketStatusLabel(ticket.status, locale)}
+                        title={getTicketStatus(ticket, locale).label}
                       >
                         {[0, 1, 2, 3].map((index) => (
                           <i
@@ -420,7 +420,7 @@ export function ManagerDashboard() {
                           />
                         ))}
                         <span className="metro-mini__label">
-                          {getTicketStatusLabel(ticket.status, locale)}
+                          {getTicketStatus(ticket, locale).label}
                         </span>
                       </span>
                       <small

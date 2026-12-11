@@ -1,3 +1,4 @@
+import { TicketStatus } from "../tickets/TicketStatus";
 import { isCriticalTicket } from "../../../../../packages/contracts/src/domain";
 import { useWorkspace } from "../../app/WorkspaceContext";
 import { ForecastChart } from "../../ForecastChart";
@@ -339,13 +340,7 @@ export function Overview() {
                       ]
                     }
                   </span>
-                  <span className={`status-pill status-pill--${ticket.status}`}>
-                    {
-                      t.ticketStatuses[
-                        ticket.status as keyof typeof t.ticketStatuses
-                      ]
-                    }
-                  </span>
+                  <TicketStatus ticket={ticket} locale={locale} />
                 </div>
                 <strong>{ticket.title}</strong>
                 <p>

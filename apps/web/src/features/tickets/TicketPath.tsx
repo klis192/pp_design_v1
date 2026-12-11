@@ -78,7 +78,7 @@ export function ticketProgress(
   const accepted =
     current === 3 && state === "accepted" && !paused && !rejected;
   if (reviewing) label = ru ? "На приёмке" : "In review";
-  if (accepted) label = ru ? "Результат принят" : "Result accepted";
+  if (accepted) label = ru ? "Выполнена" : "Completed";
   const stationLabel =
     assigned || approval || reviewing || accepted ? label : null;
   const compactStationLabel = approval
@@ -91,8 +91,8 @@ export function ticketProgress(
         : "Review"
       : accepted
         ? ru
-          ? "Принято"
-          : "Approved"
+          ? "Выполнена"
+          : "Done"
         : stationLabel;
   return {
     status,
@@ -195,7 +195,7 @@ export function TicketPath({
                   {compactStationLabel && index === current
                     ? compactStationLabel
                     : (locale === "ru"
-                        ? ["Новая", "Принята", "В работе", "Готово", "Закрыта"]
+                        ? ["Новая", "Принята", "В работе", "Выполнена", "Закрыта"]
                         : ["New", "Accepted", "Working", "Done", "Closed"])[
                         index
                       ]}

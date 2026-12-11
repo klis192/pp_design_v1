@@ -1,3 +1,4 @@
+import { TicketStatus } from "./TicketStatus";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { registerNativeBackHandler } from "../../platform/native-back";
@@ -6,7 +7,7 @@ import { hasPermission } from "../../../../../packages/contracts/src/permissions
 import { TenantChat } from "../tenants/TenantChat";
 import { WorkerMeters } from "../operations/WorkerMeters";
 import { ticketStatusOptions } from "../../projectData";
-import { getSlaState, getTicketStatusLabel } from "../../shared/format";
+import { getSlaState } from "../../shared/format";
 import { localDay } from "../../shared/calendar";
 import { slaState } from "../../../../../packages/contracts/src/domain";
 import { scheduleEvents, TicketSchedule } from "./TicketSchedule";
@@ -241,11 +242,7 @@ export function Service() {
                         {ticket.propertyName ? ` · ${ticket.propertyName}` : ""}
                       </span>
                       <div className="service-ticket-mobile-status">
-                        <span
-                          className={`status-pill status-pill--${ticket.status}`}
-                        >
-                          {getTicketStatusLabel(ticket.status, locale)}
-                        </span>
+                        <TicketStatus ticket={ticket} locale={locale} />
                         <span
                           className={`status-pill status-pill--${getSlaState(ticket, locale).tone}`}
                         >
@@ -267,9 +264,7 @@ export function Service() {
                 key: "status",
                 label: "Статус",
                 render: (ticket) => (
-                  <span className={`status-pill status-pill--${ticket.status}`}>
-                    {getTicketStatusLabel(ticket.status, locale)}
-                  </span>
+                  <TicketStatus ticket={ticket} locale={locale} />
                 ),
               },
               {

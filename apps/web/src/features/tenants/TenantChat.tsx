@@ -1,3 +1,4 @@
+import { TicketStatus } from "../tickets/TicketStatus";
 import { mergePendingChat } from "../../shared/optimistic-comments";
 import { submitCommentOnEnter } from "../../shared/comment-send-key";
 import { PendingCommentStatus } from "../../ui/PendingCommentStatus";
@@ -6,7 +7,6 @@ import { useWorkspace } from "../../app/WorkspaceContext";
 import {
   formatChannel,
   getChatRoleLabel,
-  getTicketStatusLabel,
 } from "../../shared/format";
 import { Button, IconButton, Textarea } from "../../ui";
 import { MessageTime } from "../../ui/MessageTime";
@@ -164,12 +164,7 @@ export function TenantChat() {
                   </p>
                 </div>
                 <div className="list-aside">
-                  <span
-                    className={`status-pill status-pill--${ticket.status}`}
-                    title={getTicketStatusLabel(ticket.status, locale)}
-                  >
-                    {getTicketStatusLabel(ticket.status, locale)}
-                  </span>
+                  <TicketStatus ticket={ticket} locale={locale} />
                 </div>
               </Button>
             ))

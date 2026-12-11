@@ -1,3 +1,4 @@
+import { useOfflineReadErrorReset } from "./useOfflineReadErrorReset";
 import { PushPermissionCard } from "./PushPermissionCard";
 import { DismissibleMessage } from "../../ui";
 import { useWorkspace } from "../../app/WorkspaceContext";
@@ -43,6 +44,7 @@ export function ManagerShell({
     notice,
     setNotice,
   } = useWorkspace();
+  useOfflineReadErrorReset(error, setError);
   const userScope =
     session.user.role === "admin"
       ? "Все объекты"

@@ -222,9 +222,14 @@ export function DismissibleMessage(props: MessageProps) {
     serverConnection.subscribe,
     serverConnection.get,
   );
-  // One «Нет связи» notice covers every screen part that could not load.
+  // One «Нет связи» notice explains the outage. A whole-page banner adds
+  // nothing to it; a block that stayed empty says quietly why.
   if (props.message?.includes(READ_OFFLINE_MESSAGE) && connection === "offline")
-    return null;
+    return props.className.split(" ").includes("banner") ? null : (
+      <p className="ui-offline-pending" role="status">
+        Загрузится, когда появится связь.
+      </p>
+    );
   return props.message ? <VisibleMessage key={props.message} {...props} /> : null;
 }
 

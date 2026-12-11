@@ -1,3 +1,4 @@
+import { useOfflineReadErrorReset } from "../features/shell/useOfflineReadErrorReset";
 import { PushPermissionCard } from "../features/shell/PushPermissionCard";
 import { personalIdentityCaption } from "../shared/format";
 import { DismissibleMessage } from "../ui";
@@ -100,6 +101,7 @@ export function WorkspaceRouter() {
     refreshWorkspace,
     tickets,
   } = useWorkspaceContext();
+  useOfflineReadErrorReset(error, setError);
   useClientDiagnostics(
     session && overview && isRoleAllowedInApp(session.user.role)
       ? session.token

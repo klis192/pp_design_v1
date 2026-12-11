@@ -651,3 +651,11 @@ label.secondary-button {
   .loading-shell__frame { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   .loading-shell__nav { display: none; }
 }
+
+/* A block that could not load while offline: one quiet line, no alarm. */
+.ui-offline-pending {
+  margin: 8px 0;
+  color: var(--ui-muted, var(--ink-soft));
+  font-size: 14px;
+  line-height: 20px;
+}

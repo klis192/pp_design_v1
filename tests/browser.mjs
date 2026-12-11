@@ -187,17 +187,17 @@ const capture = async (page, options) => {
 try {
   server.listen(5173, "127.0.0.1");
   await once(server, "listening");
-  const startup = Date.now();
+  const startup = performance.now();
   let healthStatus = null, healthError = null, healthAttempts = 0;
   for (let ready = false; !ready;) {
     if (
       child.exitCode !== null ||
       child.signalCode !== null ||
-      Date.now() - startup > 90_000
+      performance.now() - startup > 90_000
     )
       throw Error("Browser API fixture startup failed: " + JSON.stringify({
         pid: child.pid, exitCode: child.exitCode, signalCode: child.signalCode,
-        elapsedMs: Date.now() - startup, healthAttempts, healthStatus, healthError,
+        elapsedMs: Math.round(performance.now() - startup), healthAttempts, healthStatus, healthError,
       }));
     healthAttempts++;
     ready = await fetch("http://127.0.0.1:3001/health", {
@@ -213,7 +213,7 @@ try {
     if (!ready) await new Promise((r) => setTimeout(r, 100));
   }
   console.info("Browser fixture API health passed:", JSON.stringify({
-    elapsedMs: Date.now() - startup, healthAttempts, healthStatus,
+    elapsedMs: Math.round(performance.now() - startup), healthAttempts, healthStatus,
   }));
   browser = await chromium.launch({ headless: true });
   const watchPage = (opened) => {

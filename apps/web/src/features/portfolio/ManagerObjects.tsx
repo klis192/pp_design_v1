@@ -73,24 +73,27 @@ export function ManagerObjects() {
           <WorkspaceHeaderActions>
             <PropertySearch token={session.token} properties={propertyOperations} onSelect={(id)=>handleManagerPropertySelect(id,'objects')}/>
             {canManagePortfolio && <>
+            {/* One main action in text; the launch wizard (property with its
+                buildings and units at once) is secondary, without the
+                ambiguous power icon. */}
             <PageAction
               label={locale === "ru" ? "Запустить объект" : "Launch property"}
-              variant="primary"
+              variant="secondary"
               onClick={() => setManagerScreen("object-launch")}
               type="button"
-              icon={<ActionIcon name="power" />}
+              icon={<ActionIcon name="polygon" />}
             />
-            <IconButton
-              label={managerUi.add}
+            <PageAction
+              label={locale === "ru" ? "Добавить объект" : "Add property"}
+              variant="primary"
               onClick={() => {
                 cancelAdminEdit("property");
                 setAdminPanel("property");
                 setManagerScreen("property-add");
               }}
               type="button"
-            >
-              <ActionIcon name="plus" />
-            </IconButton>
+              icon={<ActionIcon name="plus" />}
+            />
             </>}
           </WorkspaceHeaderActions>
       </div>

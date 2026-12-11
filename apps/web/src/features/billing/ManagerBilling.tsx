@@ -14,7 +14,7 @@ import {
   formatDate,
   formatDateTime,
   reconciliationLabel, formatPercent } from "../../shared/format";
-import { Badge, Button, IconButton, Input, Select } from "../../ui";
+import { Badge, Button, IconButton, Input, PageAction, Select } from "../../ui";
 import { WorkspaceTabs } from "../../ui/WorkspaceTabs";
 import { WorkspaceHeaderActions } from "../../ui/WorkspaceHeaderActions";
 import { SidePanel } from "../../ui/SidePanel";
@@ -192,24 +192,24 @@ export function ManagerBilling() {
       <div className="mvp-page-header">
         <h2>{managerUi.titles.billing}</h2>
         <WorkspaceHeaderActions>
-          <IconButton
+          <PageAction
             label={
               locale === "ru"
                 ? "Скачать сверку XLSX"
                 : "Download reconciliation XLSX"
             }
+            variant="secondary"
             onClick={() => void downloadBillingReconciliation()}
-          >
-            <ActionIcon name="download" />
-          </IconButton>
-          <IconButton
+            icon={<ActionIcon name="download" />}
+          />
+          <PageAction
             label={
               locale === "ru" ? "Скачать реестр XLSX" : "Download ledger XLSX"
             }
+            variant="secondary"
             onClick={() => void downloadExport("billing-ledger")}
-          >
-            <ActionIcon name="document" />
-          </IconButton>
+            icon={<ActionIcon name="document" />}
+          />
         </WorkspaceHeaderActions>
       </div>
       <FinanceAccessNotice />

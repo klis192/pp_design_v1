@@ -520,7 +520,8 @@ label.secondary-button {
   }
   /* As a bare icon it sits next to other icon buttons: same frameless look. */
   .ui-button.ui-page-action.ui-button--secondary:not(:hover, :focus-visible) {
-    border-color: transparent;
+    /* theme.css pins the secondary border with !important. */
+    border-color: transparent !important;
     background: transparent;
   }
   .ui-page-action__text {

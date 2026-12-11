@@ -52,13 +52,13 @@ export function ManagerTenants() {
           </p>
         </div>
         <WorkspaceHeaderActions>
-          <IconButton
+          <PageAction
             label={managerUi.import}
+            variant="secondary"
             onClick={() => setManagerScreen("import")}
             type="button"
-          >
-            <ActionIcon name="upload" />
-          </IconButton>
+            icon={<ActionIcon name="upload" />}
+          />
           <PageAction
             label="Добавить арендатора"
             variant="primary"

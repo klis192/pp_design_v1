@@ -1,3 +1,4 @@
+import { PushPermissionCard } from "./PushPermissionCard";
 import { DismissibleMessage } from "../../ui";
 import { useWorkspace } from "../../app/WorkspaceContext";
 import { PageBoundary } from "../../app/PageBoundary";
@@ -199,6 +200,7 @@ export function ManagerShell({
           inert={mobileNavOpen || undefined}
         >
           <OfflineBanner />
+          <PushPermissionCard />
           {error ? (
             <DismissibleMessage message={error} className="banner banner--error" role="alert" onDismiss={() => setError("")} />
           ) : null}

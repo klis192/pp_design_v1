@@ -90,3 +90,27 @@
 .server-connection-disclosure[data-expanded="false"] {
   display: none;
 }
+
+/* Offline: a small labelled button that reopens the explanation. */
+.server-connection-indicator.server-connection-indicator--button {
+  flex: none;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  gap: 4px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.server-connection-indicator--button:hover {
+  background: var(--neutral-50);
+}
+.server-connection-indicator--button svg {
+  flex: none;
+}

@@ -1,3 +1,4 @@
+import { PushPermissionCard } from "../features/shell/PushPermissionCard";
 import { personalIdentityCaption } from "../shared/format";
 import { DismissibleMessage } from "../ui";
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -275,6 +276,7 @@ export function WorkspaceRouter() {
           )}
 
           <OfflineBanner />
+          <PushPermissionCard />
           <OutboxBanner
             token={session.token}
             ticketNumber={(id) =>

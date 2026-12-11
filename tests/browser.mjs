@@ -856,6 +856,12 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await navigateManager("Заявки");
   await page.locator(".kanban-ticket").first().waitFor();
+  // The status picker opens on request instead of sitting on every card.
+  await page
+    .locator(".kanban-ticket")
+    .first()
+    .getByRole("button", { name: /^Сменить статус / })
+    .click();
   await page
     .locator(".kanban-ticket select")
     .first()

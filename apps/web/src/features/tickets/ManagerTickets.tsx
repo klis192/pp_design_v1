@@ -34,6 +34,9 @@ function ManagerTicketList({ userId }: { userId: string }) {
   const { filters, setField, reset } = useTicketFilters(userId);
   const { query, from, to, category, unitId, applicant, propertyId, tenantId, serviceId, priority, assignedTo, sourceChannel, overdue, archive } = filters;
   const [filtersOpen, setFiltersOpen] = useState(false);
+  // Board: the status picker opens per card on request, closed column starts folded.
+  const [statusEditing, setStatusEditing] = useState<string | null>(null);
+  const [closedOpen, setClosedOpen] = useState(false);
   const {
     managerUi,
     setTicketView,
@@ -418,10 +421,14 @@ function ManagerTicketList({ userId }: { userId: string }) {
                 label: "Закрыты",
                 statuses: ["closed", "rejected"],
               },
-            ].map((column) => (
+            ].map((column) => {
+              const columnTickets = filteredTickets.filter((t) => column.statuses.includes(t.status));
+              const folded = column.id === "closed" && !closedOpen;
+              return (
               <section
                 className="kanban-column"
                 data-status={column.id}
+                data-folded={folded || undefined}
                 key={column.id}
                 onDragOver={(event) => event.preventDefault()}
                 onDrop={(event) => {
@@ -433,21 +440,20 @@ function ManagerTicketList({ userId }: { userId: string }) {
                 }}
               >
                 <h3>
-                  {column.label}{" "}
-                  <small>
-                    {
-                      filteredTickets.filter((t) =>
-                        column.statuses.includes(t.status),
-                      ).length
-                    }
-                  </small>
+                  {column.label} <small>{columnTickets.length}</small>
                 </h3>
-                {!filteredTickets.some((ticket) =>
-                  column.statuses.includes(ticket.status),
-                ) && <p className="kanban-empty">Заявок нет</p>}
-                {filteredTickets
-                  .filter((t) => column.statuses.includes(t.status))
-                  .map((ticket) => (
+                {column.id === "closed" && (columnTickets.length > 0 || closedOpen) && (
+                  <Button
+                    variant="text"
+                    className="kanban-fold"
+                    aria-expanded={closedOpen}
+                    onClick={() => setClosedOpen((value) => !value)}
+                  >
+                    {closedOpen ? "Свернуть" : "Показать"}
+                  </Button>
+                )}
+                {!folded && !columnTickets.length && <p className="kanban-empty">Заявок нет</p>}
+                {!folded && columnTickets.map((ticket) => (
                     <article
                       className="kanban-ticket"
                       draggable
@@ -476,24 +482,44 @@ function ManagerTicketList({ userId }: { userId: string }) {
                       >
                         {getSlaState(ticket, locale).label}
                       </span>
-                      <Select
-                        aria-label={`Статус ${ticket.number}`}
-                        value={ticket.status}
-                        disabled={Boolean(busyAction)}
-                        onChange={(event) =>
-                          void moveBoardTicket(ticket.id, event.target.value)
-                        }
-                      >
-                        {ticketStatusOptions.map((status) => (
-                          <option key={status} value={status}>
-                            {getTicketStatusLabel(status, locale)}
-                          </option>
-                        ))}
-                      </Select>
+                      {/* No live select on every card: scrolling over it changed statuses. */}
+                      {statusEditing === ticket.id ? (
+                        <Select
+                          aria-label={`Статус ${ticket.number}`}
+                          value={ticket.status}
+                          autoFocus
+                          disabled={Boolean(busyAction)}
+                          onBlur={() => setStatusEditing(null)}
+                          onKeyDown={(event) => {
+                            if (event.key === "Escape") setStatusEditing(null);
+                          }}
+                          onChange={(event) => {
+                            setStatusEditing(null);
+                            void moveBoardTicket(ticket.id, event.target.value);
+                          }}
+                        >
+                          {ticketStatusOptions.map((status) => (
+                            <option key={status} value={status}>
+                              {getTicketStatusLabel(status, locale)}
+                            </option>
+                          ))}
+                        </Select>
+                      ) : (
+                        <Button
+                          variant="text"
+                          className="kanban-status-change"
+                          aria-label={`Сменить статус ${ticket.number}`}
+                          disabled={Boolean(busyAction)}
+                          onClick={() => setStatusEditing(ticket.id)}
+                        >
+                          Сменить статус
+                        </Button>
+                      )}
                     </article>
                   ))}
               </section>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <article className="ticket-table data-register data-register--comfortable">

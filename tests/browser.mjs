@@ -259,10 +259,11 @@ try {
   async function navigateManager(label) {
     const menu = page.getByRole("button", { name: "Ещё разделы", exact: true });
     if (await menu.isVisible()) await menu.click();
-    const nav = page.locator("#workspace-navigation");
-    const button = nav.getByRole("button", {
+    // Section list only: the account card in the sidebar is also "Профиль".
+    const nav = page.locator("#workspace-navigation").locator(".mvp-nav-button");
+    const button = nav.filter({ visible: true }).and(page.getByRole("button", {
       name: new RegExp("^" + label + "(?: |$)"),
-    });
+    }));
     assert.equal(
       await button.isVisible(),
       true,
@@ -377,10 +378,8 @@ try {
     .getByRole("heading", { name: "Сроки и работы", exact: true })
     .waitFor();
   await page.getByLabel("Период", { exact: true }).selectOption("90");
-  await page
-    .locator(".renewal-editor .disclosure-heading h3")
-    .first()
-    .waitFor();
+  // Renewal opens in a side panel from the compact agenda row.
+  await page.getByRole("button", { name: /^Продление: / }).first().click();
   await page.getByLabel("Следующий шаг", { exact: true }).first().waitFor();
   await page
     .getByLabel("Следующий шаг", { exact: true })
@@ -396,17 +395,9 @@ try {
     .click();
   await page.getByText("Решение сохранено", { exact: true }).waitFor();
   await page.reload();
-  await page
-    .locator(".renewal-editor .disclosure-heading h3")
-    .first()
-    .waitFor();
-  assert.match(
-    await page
-      .locator(".renewal-editor .disclosure-heading h3")
-      .first()
-      .innerText(),
-    /Обсуждаем условия/,
-  );
+  const renewal = page.getByRole("button", { name: /^Продление: / }).first();
+  await renewal.waitFor();
+  assert.match(await renewal.innerText(), /Обсуждаем условия/);
   const calendar = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "Скачать календарь", exact: true })
@@ -877,23 +868,24 @@ try {
     .getByRole("row")
     .filter({ has: page.getByText("Электрик", { exact: true }) })
     .click();
-  const workerCard = page
+  // The user panel opens straight in the edit form.
+  await page
     .getByRole("dialog", { name: "Электрик", exact: true })
-    .locator(".operation-card");
-  await workerCard.getByRole("button", { name: "Изменить" }).click();
+    .getByLabel("Имя *", { exact: true })
+    .waitFor();
   await page.getByLabel("Имя *", { exact: true }).fill("Электрик обновлён");
   await page.getByRole("button", { name: "Сохранить", exact: true }).click();
-  await page.getByRole("heading", { name: "Электрик обновлён" }).waitFor();
+  // Saving closes the panel and the table shows the new name.
+  await page.getByText("Изменения сохранены", { exact: true }).waitFor();
   await page
-    .getByRole("button", { name: "Закрыть панель", exact: true })
-    .click();
+    .getByRole("row")
+    .filter({ has: page.getByText("Электрик обновлён", { exact: true }) })
+    .waitFor();
   await page
     .getByRole("row")
     .filter({ has: page.getByText("Иван", { exact: true }) })
     .click();
-  const tenantCard = page
-    .getByRole("dialog", { name: "Иван", exact: true })
-    .locator(".operation-card");
+  const tenantCard = page.getByRole("dialog", { name: "Иван", exact: true });
   const invitedTenant = f.db.getTenantPortalUser(f.tenant.id);
   const invitationResponse = page.waitForResponse((response) =>
     /\/api(?:\/v1)?\/integrations\/link-code$/.test(new URL(response.url()).pathname) &&

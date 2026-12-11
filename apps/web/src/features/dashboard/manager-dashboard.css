@@ -85,6 +85,9 @@
 .dashboard-workspace .dash-status__tab[data-alert] b {
   color: var(--danger-ink);
 }
+.dashboard-workspace .dash-status__tab[data-wait] b {
+  color: var(--warning-ink);
+}
 .dashboard-workspace .dash-status__tab[aria-pressed="true"] {
   border-color: var(--primary-500);
   background: var(--primary-500);
@@ -329,8 +332,10 @@
   font-size: 14px;
   color: var(--ink);
 }
+/* Waiting for someone, not a failure: amber like other waiting states, so
+   red stays for urgent and overdue only. */
 .dashboard-page.dashboard-workspace .dashboard-ticket-assignee[data-empty] {
-  color: var(--danger-ink);
+  color: var(--warning-ink);
   font-weight: 500;
 }
 .dashboard-page.dashboard-workspace .dashboard-ticket-sla {

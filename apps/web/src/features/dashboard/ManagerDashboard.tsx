@@ -287,7 +287,7 @@ export function ManagerDashboard() {
             type="button"
             className="dash-status__tab"
             aria-pressed={filters.unassigned}
-            data-alert={unassignedCount > 0 || undefined}
+            data-wait={unassignedCount > 0 || undefined}
             data-empty={unassignedCount === 0 || undefined}
             onClick={() => changeFilters({ unassigned: !filters.unassigned })}
           >

@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "electron": "44.11.6",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.warehouse.platform.desktop",

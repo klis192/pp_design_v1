@@ -382,9 +382,9 @@ export function TicketRecord({
                 )
               }
               workFooter={
-                isWorker ? (
+                isWorker && ticket.checklistItems.length > 0 ? (
                   <section className="ticket-work-checklist">
-                    <h3>{ticket.checklistItems.length ? "Срок и чек-лист" : "Срок"}</h3>
+                    <h3>Чек-лист</h3>
                     <TicketOperationsBlock
                       ticket={ticket}
                       workflow={model.resource.data}
@@ -448,7 +448,7 @@ export function TicketRecord({
                   }
                 </dd>
               </div>}
-              {(!canAssignTickets || !model.resource.data.routing) && (
+              {(!canAssignTickets || !model.resource.data.routing) && !(isWorker && ticket.assignedTo === session.user.id) && (
                 <div>
                   <dt>{locale === "ru" ? "Исполнитель" : "Assignee"}</dt>
                   <dd>{ticket.assignedToName || "Не назначен"}</dd>
@@ -463,10 +463,10 @@ export function TicketRecord({
                 options={model.resource.data.routing} onSaved={async () => { await model.resource.load(); await refreshWorkspace(ticket.id); }}/>
             )}
             {/* The tenant already sees the deadlines above; the checklist is the team's. */}
-            {!isWorker && !isTenant && (
+            {!isWorker && !isTenant && (ticket.checklistItems.length > 0 || model.resource.data.capabilities.planWork) && (
               <>
                 <div className="register-heading">
-                  <h3>{ticket.checklistItems.length ? "Срок и чек-лист" : "Срок"}</h3>
+                  <h3>Чек-лист</h3>
                   {model.resource.data.capabilities.planWork && <IconButton label="Изменить план работы"
                     onClick={() => { setView("conditions"); window.scrollTo({ top: 0, behavior: "instant" }); }}>
                     <ActionIcon name="edit" />

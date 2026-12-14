@@ -165,7 +165,9 @@ export function useWorkspaceView(state: WorkspaceState) {
     () =>
       ticketFilter === "all"
         ? serviceTickets
-        : serviceTickets.filter((ticket) => ticket.status === ticketFilter),
+        : ticketFilter === "open"
+          ? serviceTickets.filter((ticket) => isOpenTicket(ticket.status))
+          : serviceTickets.filter((ticket) => ticket.status === ticketFilter),
     [serviceTickets, ticketFilter],
   );
   const ticketUnits = useMemo(() => overview?.units ?? [], [overview]);

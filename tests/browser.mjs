@@ -2079,8 +2079,14 @@ try {
   await proofPanel
     .getByRole("button", { name: "Принять результат", exact: true })
     .click();
+  // The status lives in the ticket header; the work block no longer repeats it.
   await proofPanel
-    .getByRole("heading", { name: "Выполнена", exact: true })
+    .getByRole("button", { name: "Принять результат", exact: true })
+    .waitFor({ state: "hidden" });
+  await tenantPage
+    .locator(".ticket-record-header")
+    .getByText("Выполнена", { exact: true })
+    .first()
     .waitFor();
   await openWorkspaceTab(tenantPage, "Фото");
   await tenantPage

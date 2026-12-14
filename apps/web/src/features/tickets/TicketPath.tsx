@@ -227,12 +227,14 @@ export function TicketPath({
         </p>
       )}
 
-      <p className="ticket-path__sla" data-tone={sla.tone}>
-        {rejected ? "Заявка отменена" : finished ? "Заявка закрыта" : sla.label}
-        {ticket.slaDueAt && !finished && !rejected && (
-          <span> · срок {when(ticket.slaDueAt)}</span>
-        )}
-      </p>
+      {(rejected || finished || !sla.finished) && (
+        <p className="ticket-path__sla" data-tone={sla.tone}>
+          {rejected ? "Заявка отменена" : finished ? "Заявка закрыта" : sla.label}
+          {ticket.slaDueAt && !finished && !rejected && (
+            <span> · срок {when(ticket.slaDueAt)}</span>
+          )}
+        </p>
+      )}
     </section>
   );
 }

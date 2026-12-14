@@ -176,8 +176,9 @@ export const getSlaState = (ticket: Ticket | null, locale: Locale) => {
   const value = slaState(ticket);
   // Grey, not green: a finished ticket may still have missed its deadline.
   if (value.state === "none") return { tone: "muted", label: "Срок не задан" };
+  // The status ("Закрыта", "Решена") already says it; lists show no deadline.
   if (value.state === "finished")
-    return { tone: "muted", label: locale === "ru" ? "Срок больше не отслеживается" : "Deadline no longer tracked" };
+    return { tone: "muted", label: "—", finished: true };
   const duration = formatDuration(value.hours, locale);
   if (value.state === "overdue")
     return { tone: "critical", label: `Просрочено ${duration}` };

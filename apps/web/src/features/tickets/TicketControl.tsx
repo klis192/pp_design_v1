@@ -135,7 +135,8 @@ export function TicketControl({
                         : {date(metric.finishedAt)}
                       </span>
                     )}
-                    {metric?.overdue && (
+                    {/* An open overdue completion is already in the ticket header. */}
+                    {metric?.overdue && (metric.finishedAt || clock === "reaction" || !isOpenTicket(ticket.status)) && (
                       <span className="ticket-clock-breach">
                         {metric.finishedAt ||
                         (clock === "completion" && !isOpenTicket(ticket.status))

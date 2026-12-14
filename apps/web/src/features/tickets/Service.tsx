@@ -157,9 +157,10 @@ export function Service() {
                 value={ticketFilter}
                 onChange={setTicketFilter}
                 options={[
+                  { value: "open", label: locale === "ru" ? "Открытые" : "Open" },
                   {
                     value: "all",
-                    label: locale === "ru" ? "Все статусы" : "All",
+                    label: locale === "ru" ? "Все, включая закрытые" : "All, closed included",
                   },
                   ...ticketStatusOptions.map((status) => ({
                     value: status,
@@ -226,7 +227,7 @@ export function Service() {
                   ? "No assigned tasks."
                   : "No requests yet."
             }
-            filtersActive={ticketFilter !== "all"}
+            filtersActive={ticketFilter !== (isWorker ? "open" : "all")}
             filters={isWorker ? undefined : statusFilter}
             columns={[
               {
@@ -245,11 +246,13 @@ export function Service() {
                       </span>
                       <div className="service-ticket-mobile-status">
                         <TicketStatus ticket={ticket} locale={locale} />
-                        <span
-                          className={`status-pill status-pill--${getSlaState(ticket, locale).tone}`}
-                        >
-                          {getSlaState(ticket, locale).label}
-                        </span>
+                        {!getSlaState(ticket, locale).finished && (
+                          <span
+                            className={`status-pill status-pill--${getSlaState(ticket, locale).tone}`}
+                          >
+                            {getSlaState(ticket, locale).label}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>

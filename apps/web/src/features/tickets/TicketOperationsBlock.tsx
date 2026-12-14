@@ -54,12 +54,17 @@ export function TicketOperationsBlock({
         />
       ) : null}
       <div className="ticket-ops-summary">
-        <span className={`status-pill status-pill--${slaState.tone}`}>
-          {slaState.label}
-        </span>
-        <strong>
-          {ticket.slaDueAt ? formatDateTime(ticket.slaDueAt, locale) : "—"}
-        </strong>
+        {/* Inside the ticket card the deadline is already in the header and «Сроки». */}
+        {includeContext && (
+          <>
+            <span className={`status-pill status-pill--${slaState.tone}`}>
+              {slaState.label}
+            </span>
+            <strong>
+              {ticket.slaDueAt ? formatDateTime(ticket.slaDueAt, locale) : "—"}
+            </strong>
+          </>
+        )}
         {ticket.checklistItems.length > 0 && <small>
           {completedCount}/{ticket.checklistItems.length}{" "}
           {locale === "ru" ? "пунктов" : "items"}

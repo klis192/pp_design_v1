@@ -25,19 +25,6 @@ import { TicketWorkPhotos } from "./TicketWorkPhotos";
 import { FileTransferProgress, useFileTransfer } from "../../ui/FileTransferProgress";
 import { sessionIdentity } from "../../platform/session-identity";
 import { TicketWorkPayment, workDateTime } from "./TicketWorkPayment";
-const states: Record<string, string> = {
-  // Same names as getTicketStatus (lists, ticket path, worker app).
-  registered: "Новая",
-  awaiting_approval: "На согласовании",
-  assigned: "Назначена",
-  in_progress: "В работе",
-  paused: "Приостановлена",
-  awaiting_acceptance: "На приёмке",
-  accepted: "Выполнена",
-  closed: "Закрыта",
-  rejected: "Отменена",
-  refused: "Ожидает переназначения",
-};
 const actions: Record<string, string> = {
   acknowledge:"Получение подтверждено",
   terms: "Условия изменены",
@@ -302,7 +289,7 @@ export function TicketWorkflowView({
       <Feedback error={resource.error} notice={resource.notice} />
       {resource.busy && (
         <p className="field-hint ticket-workflow__saving" role="status">
-          Сохраняем… Это может занять несколько секунд.
+          Сохраняем…
         </p>
       )}
       {resource.loading && <div className="ticket-work-skeleton" aria-label="Загрузка условий заявки" role="status"><span /><span /><span /></div>}
@@ -315,11 +302,11 @@ export function TicketWorkflowView({
           {shows("work") && (
             <>
               <div className="register-heading">
-                {!["registered", "assigned"].includes(w.state) && (
+                {/* The status itself is in the ticket header and path; say only what is next. */}
+                {(awaitingReview && review) || waitingForReviewer ? (
                   <h3>{awaitingReview && review ? "Проверьте результат работы" :
-                    waitingForReviewer ? (w.reviewerName ? `Работу принимает ${w.reviewerName}` : "Работа ожидает проверки ответственным") :
-                    states[w.state]}</h3>
-                )}
+                    w.reviewerName ? `Работу принимает ${w.reviewerName}` : "Работа ожидает проверки ответственным"}</h3>
+                ) : null}
                 {w.paid && (
                   <strong>
                     {w.amount === null
@@ -363,55 +350,52 @@ export function TicketWorkflowView({
               {w.reviewerId && !waitingForReviewer && (
                 <p>Принимающий: {w.reviewerName ?? "Назначен диспетчером"}</p>
               )}
-              <dl className="business-stats ticket-work-summary">
-                <div>
-                  <dt>Работа</dt>
-                  <dd>{w.paid ? "Платная" : "Без оплаты"}</dd>
-                </div>
-                {w.paid && (
-                  <div>
-                    <dt>Согласование</dt>
-                    <dd>
-                      {w.approvedVersion === w.termsVersion
-                        ? "Получено"
-                        : "Требуется"}
-                    </dd>
-                  </div>
-                )}
-                {/* Photo requirements instruct the executor, not the tenant. */}
-                {user.role !== "tenant" && (
-                  <>
-                    <div>
-                      <dt>Фото до работы</dt>
-                      <dd>
-                        {w.requireBeforePhoto ? "Обязательно" : "Не обязательно"}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Фото результата</dt>
-                      <dd>
-                        {w.requireAfterPhoto ? "Обязательно" : "Не обязательно"}
-                      </dd>
-                    </div>
-                  </>
-                )}
-              </dl>
-              {resource.data.execution?.startedAt && (
-                <dl className="business-stats ticket-execution-times">
-                  <div>
-                    <dt>Начало работы</dt>
-                    <dd>{workDateTime(resource.data.execution.startedAt)}</dd>
-                  </div>
-                  <div>
-                    <dt>Завершение</dt>
-                    <dd>
-                      {resource.data.execution.completedAt
-                        ? workDateTime(resource.data.execution.completedAt)
-                        : "Работа продолжается"}
-                    </dd>
-                  </div>
-                </dl>
-              )}
+              {/* One row of facts, only what differs from the usual (unpaid work,
+                  optional photos) plus when the work started and finished. */}
+              {(() => {
+                const photos = user.role !== "tenant" && (w.requireBeforePhoto || w.requireAfterPhoto);
+                const execution = resource.data.execution;
+                if (!w.paid && !photos && !execution?.startedAt) return null;
+                return (
+                  <dl className="business-stats ticket-work-summary">
+                    {w.paid && (
+                      <div>
+                        <dt>Платная работа</dt>
+                        <dd>
+                          {w.approvedVersion === w.termsVersion
+                            ? "Согласована"
+                            : "Нужно согласование"}
+                        </dd>
+                      </div>
+                    )}
+                    {/* Photo requirements instruct the executor, not the tenant. */}
+                    {photos && (
+                      <div>
+                        <dt>Обязательные фото</dt>
+                        <dd>
+                          {w.requireBeforePhoto && w.requireAfterPhoto
+                            ? "До и после работ"
+                            : w.requireBeforePhoto
+                              ? "До работ"
+                              : "После работ"}
+                        </dd>
+                      </div>
+                    )}
+                    {execution?.startedAt && (
+                      <div>
+                        <dt>Начало работы</dt>
+                        <dd>{workDateTime(execution.startedAt)}</dd>
+                      </div>
+                    )}
+                    {execution?.completedAt && (
+                      <div>
+                        <dt>Завершение</dt>
+                        <dd>{workDateTime(execution.completedAt)}</dd>
+                      </div>
+                    )}
+                  </dl>
+                );
+              })()}
               <div className="mvp-actions ticket-execute-actions">
                 {w.state === "awaiting_approval" &&
                   resource.data.capabilities.approve && (
@@ -523,14 +507,12 @@ export function TicketWorkflowView({
               </div>
               {["registered", "assigned"].includes(w.state) && worker && beforePhotoMissing && (
                 <p className="field-hint" id={`${ticketId}-before-photo`}>
-                  Чтобы начать работу, сначала прикрепите фото до начала работ —
-                  во вкладке «Фото».
+                  Сначала прикрепите фото до работ во вкладке «Фото».
                 </p>
               )}
               {w.state === "in_progress" && worker && checklistLeft > 0 && (
                 <p className="field-hint" id={`${ticketId}-checklist-left`}>
-                  Чтобы передать на приёмку, отметьте обязательные пункты чек-листа
-                  (со звёздочкой): осталось {checklistLeft}.
+                  Осталось отметить обязательных пунктов чек-листа: {checklistLeft}.
                 </p>
               )}
               {w.state === "awaiting_approval" && !w.accountId && (

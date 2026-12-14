@@ -725,3 +725,8 @@
 .ticket-record .ticket-execute-actions > .ticket-pause-action {
   margin-inline-start: 16px;
 }
+
+/* «Чек-лист» follows the routing fields: give it the same air as «Сроки». */
+.ticket-work-context > .register-heading {
+  margin-block-start: 20px;
+}

@@ -271,6 +271,7 @@ function ManagerTicketList({ userId }: { userId: string }) {
               }
               value={ticketFilter}
             >
+              <option value="open">{locale === "ru" ? "Открытые" : "Open"}</option>
               <option value="all">
                 {/* The menu and dashboard count open tickets; this one does not. */}
                 {locale === "ru" ? "Все, включая закрытые" : "All, closed included"}
@@ -477,11 +478,13 @@ function ManagerTicketList({ userId }: { userId: string }) {
                       <small className="kanban-ticket-assignee">
                         {ticket.assignedToName || "Исполнитель не назначен"}
                       </small>
-                      <span
-                        className={`status-pill status-pill--${getSlaState(ticket, locale).tone}`}
-                      >
-                        {getSlaState(ticket, locale).label}
-                      </span>
+                      {!getSlaState(ticket, locale).finished && (
+                        <span
+                          className={`status-pill status-pill--${getSlaState(ticket, locale).tone}`}
+                        >
+                          {getSlaState(ticket, locale).label}
+                        </span>
+                      )}
                       {/* No live select on every card: scrolling over it changed statuses. */}
                       {statusEditing === ticket.id ? (
                         <Select

@@ -12,7 +12,7 @@
   "dependencies": {
     "@capacitor/android": "7.6.9",
     "@capacitor/app": "7.1.2",
-    "@capacitor/core": "7.6.9",
+    "@capacitor/core": "9.1.1",
     "@capacitor/filesystem": "7.1.9",
     "@capacitor/ios": "7.6.9",
     "@capacitor/preferences": "7.0.4",
